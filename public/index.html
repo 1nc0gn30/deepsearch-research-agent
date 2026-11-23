@@ -941,12 +941,6 @@
 </head>
 <body>
 
-<div id="zoth-coffee-support-bar" style="background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(212,175,55,0.14)); border-bottom: 1px solid rgba(212,175,55,0.35); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; z-index: 9999;">
-  <span style="color: #10B981; font-weight: 800;">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
-  <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">☕ Buy Us a Coffee</a>
-  <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">◎ Solana Tip</a>
-</div>
-
 <div class="zoth-brand-bar"><span class="zoth-z">Z</span><span class="zoth-name">Zoth Studio</span><span class="zoth-tool">DeepSearch Research Agent</span><span class="zoth-spacer"></span><span class="zoth-badge">NULLAI · SOVEREIGN</span></div>
 
 <!-- Top App Header -->
@@ -965,12 +959,13 @@
       </div>
     </div>
     
-    <div class="header-actions">
+    <div class="header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
       <div class="status-indicator">
         <span class="pulse-dot"></span>
         <span id="licenseBadge" class="license-badge" style="font-weight: 700; font-size: 11px; color: #10B981;">✦ 100% UNLOCKED</span>
       </div>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">☕ Buy Us a Coffee</a>
+      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">☕ Buy Us a Coffee</a>
+      <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">◎ Solana Tip</a>
     </div>
   </header>
 
@@ -1111,7 +1106,7 @@
               <div class="markdown-body" id="reportContentArea">
                 <h1>State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)</h1>
                 <div class="callout-box">
-                  <strong>Executive Summary:</strong> The period between 2024 and 2026 marks the conclusive transition from the NISQ era to the Fault-Tolerant Quantum Computing (FTQC) regime. Experimental physical error rates have fallen below the fault-tolerance threshold ($p &lt; 0.25\% &lt; p_{th} \approx 0.75\%$), enabling exponential error suppression across superconducting, neutral atom, and trapped-ion modalities.
+                  <strong>Executive Summary:</strong> The period between 2024 and 2026 marks the conclusive transition from the NISQ era to the Fault-Tolerant Quantum Computing (FTQC) regime. Experimental physical error rates have fallen below the fault-tolerance threshold (<em>p</em> &lt; 0.25% &lt; <em>p</em><sub>th</sub> ≈ 0.75%), enabling exponential error suppression across superconducting, neutral atom, and trapped-ion modalities.
                 </div>
 
                 <h2>1. Key 2026 Architectural Benchmarks</h2>
@@ -1424,7 +1419,7 @@
           sources: 48,
           rootGoal: "Fault tolerant quantum computing logical qubit benchmarks 2026",
           title: "State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)",
-          summary: "The transition from the NISQ era to the Fault-Tolerant Quantum Computing (FTQC) regime has completed in laboratory benchmarks across superconducting, neutral atom, and trapped-ion systems. Physical 2-qubit error rates have universally crossed below the critical error correction threshold ($p < 0.25% < p_{th} \approx 0.75%$), enabling exponential suppression of logical errors.",
+          summary: "The transition from the NISQ era to the Fault-Tolerant Quantum Computing (FTQC) regime has completed in laboratory benchmarks across superconducting, neutral atom, and trapped-ion systems. Physical 2-qubit error rates have universally crossed below the critical error correction threshold (p < 0.25% < p_th ≈ 0.75%), enabling exponential suppression of logical errors.",
           table: [
             { org: "Google Quantum AI", mod: "Superconducting (Willow)", phys: "105", log: "12", fid: "99.84%", status: "Verified" },
             { org: "IBM Quantum", mod: "Superconducting (Heron r2)", phys: "156", log: "16 (qLDPC)", fid: "99.78%", status: "Verified" },
