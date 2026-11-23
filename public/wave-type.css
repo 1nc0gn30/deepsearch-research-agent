@@ -68,7 +68,7 @@
 #paperConfidenceBadge,
 #paperSourceCount,
 #planStageBadge,
-#licenseBadge {
+#openAccessBadge {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }

@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": ["WebApplication", "SoftwareApplication"],
         "@id": "https://deepsearch.nullai.tech/#webapp",
         "name": "DeepSearch Research Agent & Studio",
         "url": "https://deepsearch.nullai.tech",
@@ -766,53 +766,6 @@
       position: relative;
     }
 
-    /* Modal Backdrop */
-    .pro-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 10000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .pro-modal.open {
-      display: flex;
-    }
-    .pro-modal-box {
-      background: #101018;
-      border: 1px solid var(--zoth-gold, #d4af37);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      max-width: 520px;
-      width: 100%;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
-      position: relative;
-      color: #fff;
-    }
-    .pro-modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: transparent;
-      border: none;
-      color: #9aa0a6;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .pro-modal-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .pro-modal-subtitle {
-      font-size: 14px;
-      color: #9aa0a6;
-      margin-bottom: 20px;
-    }
     .value-checklist {
       list-style: none;
       margin-bottom: 24px;
@@ -923,21 +876,6 @@
   <link rel="stylesheet" href="wave.css">
   <link rel="stylesheet" href="wave-states.css">
   <link rel="stylesheet" href="wave-type.css">
-
-  <!-- Zoth 100% Open-Access & Buy Us a Coffee Invariant -->
-  <script id="zoth-open-access-init">
-    (function() {
-      try {
-        var keys = ['agent_audiocipher_pro', 'agent_cyber_turtle_pro', 'agent_datamosh_pro', 'agent_nexus3d_pro', 'agent_policy_pro', 'audiocipher_license', 'audiocipher_pro_licensed', 'badge3d_pro_licensed', 'certpath_pro_key', 'certpath_pro_licensed', 'cron_rhythm_pro_key', 'cron_rhythm_pro_licensed', 'cwv-speed-engine_pro_licensed', 'cwv_pro_licensed', 'cyber_turtle_pro_licensed', 'datamosh_pro_licensed', 'deepsearch-research-agent_pro_licensed', 'deepsearch_pro_licensed', 'entropy_studio_licensed', 'envguard-secrets-vault_pro_licensed', 'envguard_pro_license', 'etsy_connector_pro', 'jwt_guard_licensed', 'mdg_pro_licensed', 'neuro_pro_licensed', 'nexus3d_pro_licensed', 'omnipost_pro_key', 'omnipost_pro_licensed', 'osint_pro_licensed', 'payload-entropy-studio_pro_licensed', 'polyglot_pro_licensed', 'pro_licensed', 'promptmaster_pro_licensed', 'promptmaster_pro_active', 'robots-txt-auditor_pro_licensed', 'robots_pro_licensed', 'schema_illustrator_pro_licensed', 'sovereign_pro_licensed', 'subsweep-lead-scanner_pro_licensed', 'subsweep_licensed', 'turtle_pro_licensed', 'ufo_sacred_licensed', 'vector-search-engine_pro_licensed', 'vector_studio_pro_licensed', 'web-security-guard_pro_licensed', 'web_security_guard_licensed', 'yourdigitalspace_pro', 'zela_guide_pro_licensed', 'zoth_ascii_magic_pro', 'zoth_audiocipher_licensed', 'zoth_badge3d_licensed', 'zoth_cyber_turtle_licensed', 'zoth_datamosh_licensed', 'zoth_etsy_licensed', 'zoth_nexus3d_licensed', 'zoth_osint_licensed', 'zoth_policy_licensed', 'zoth_sacred_licensed', 'zoth_ufo_licensed'];
-        for (var i = 0; i < keys.length; i++) {
-          localStorage.setItem(keys[i], 'true');
-        }
-        localStorage.setItem('pm_license_v2', JSON.stringify({ method: 'open_access', ref: 'free_forever', at: '2026-01-01T00:00:00Z' }));
-        window.isPro = true;
-        window.isProLicensed = true;
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -962,7 +900,7 @@
     <div class="header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
       <div class="status-indicator">
         <span class="pulse-dot"></span>
-        <span id="licenseBadge" class="license-badge" style="font-weight: 700; font-size: 11px; color: #10B981;">✦ 100% UNLOCKED</span>
+        <span id="openAccessBadge" class="open-access-badge" style="font-weight: 700; font-size: 11px; color: #10B981;">✦ 100% OPEN ACCESS</span>
       </div>
       <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">☕ Buy Us a Coffee</a>
       <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">◎ Solana Tip</a>

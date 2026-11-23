@@ -28,13 +28,8 @@ textarea:focus-visible,
 #btnRunResearch:focus-visible,
 .btn-tool:focus-visible,
 .btn-copy-code:focus-visible,
-.btn-pay-stripe:focus-visible,
-.btn-pay-sol:focus-visible,
-#btnActivateKey:focus-visible,
-.pro-modal-close:focus-visible,
 .search-input:focus-visible,
-#researchQueryInput:focus-visible,
-#license-input:focus-visible {
+#researchQueryInput:focus-visible {
   outline: 2px solid var(--zoth-gold, #d4af37) !important;
   outline-offset: 2px !important;
   box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28) !important;
