@@ -1,31 +1,42 @@
 #!/usr/bin/env python3
 """
-Zero-Dependency Web UI Server & REST API for DeepSearch Research Agent.
+Hardened Zero-Dependency Web UI Server & REST API for DeepSearch Research Agent (:8122).
 
-Serves Deep Research Studio frontend (design influenced by Material 3) and provides REST endpoints for
-planning, deep research execution, content fetching, claim corroboration, report export,
+Serves the Dual-Theme DeepSearch Research Studio frontend from public/ and exposes
+REST endpoints for Tree-of-Thought planning, 5-stage research synthesis, SSRF-guarded
+URL fetching, claim corroboration, evidence provenance graphs, report export,
 MCP configuration delivery, and ZIP research bundle generation.
+
+Security invariants:
+- Strict loopback Host header allowlist (127.0.0.1, localhost, [::1] -> 403 JSON)
+- Exact-port Origin CORS allowlist (active server port + Zoth Studio :3000 ONLY)
+- All 4 security headers (XFO, XCTO, Referrer-Policy, zero-egress loopback CSP) on every response
+- 1 MiB POST body cap (413 JSON) & 500-char topic/query cap (400 JSON)
+- Containment-verified static file serving (403 JSON on traversal or directory paths, 404 JSON on missing)
+- Remote output_path rejected on POST /api/export (403 JSON)
+- Strict Content-Disposition filename sanitization on POST /api/export-bundle
 """
 
 from __future__ import annotations
 
-import html
 import io
 import json
 import logging
 import mimetypes
 import os
+import re
 import sys
 import time
 import urllib.parse
 import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Iterable, Optional, Set, Tuple
 
 from deepsearch_research_agent.mcp_server import (
     SERVER_NAME,
     SERVER_VERSION,
     deepsearch_corroborate,
+    deepsearch_evidence_graph,
     deepsearch_execute,
     deepsearch_export_report,
     deepsearch_fetch,
@@ -33,477 +44,413 @@ from deepsearch_research_agent.mcp_server import (
     deepsearch_plan,
     generate_mcp_client_config,
 )
+from deepsearch_research_agent.url_guard import SSRFBlockedError
 
 logger = logging.getLogger("deepsearch_research_agent.ui_server")
 SERVER_START_TIME = time.time()
 
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 8122
+STUDIO_PORT = 3000
+MAX_BODY_BYTES = 1048576  # 1 MiB
+MAX_TOPIC_LENGTH = 500
 
-# =====================================================================
-# Fallback Embedded Material 3 Web UI (if public/index.html is absent)
-# =====================================================================
-
-EMBEDDED_STUDIO_HTML = """<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deep Research Studio &bull; Material 3</title>
-  <style>
-    :root {
-      --md-sys-color-primary: #a8c7fa;
-      --md-sys-color-on-primary: #062e6f;
-      --md-sys-color-primary-container: #0842a0;
-      --md-sys-color-on-primary-container: #d3e3fd;
-      --md-sys-color-surface: #111318;
-      --md-sys-color-surface-container: #1e1f25;
-      --md-sys-color-surface-container-high: #282a30;
-      --md-sys-color-on-surface: #e2e2e9;
-      --md-sys-color-on-surface-variant: #c4c6d0;
-      --md-sys-color-outline: #8e9099;
-      --md-sys-color-outline-variant: #44474f;
-      --md-sys-color-secondary-container: #334460;
-      --md-sys-color-tertiary: #a6cc70;
-      --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--md-sys-color-surface);
-      color: var(--md-sys-color-on-surface);
-      font-family: var(--font-family);
-      line-height: 1.6;
-      padding: 1.5rem;
-    }
-    .app-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
-      margin-bottom: 1.5rem;
-    }
-    .app-title {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--md-sys-color-primary);
-      font-size: 1.6rem;
-      font-weight: 700;
-    }
-    .badge {
-      font-size: 0.75rem;
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-surface);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: var(--md-sys-color-surface-container);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 16px;
-      padding: 1.5rem;
-    }
-    .panel h2 {
-      font-size: 1.15rem;
-      color: var(--md-sys-color-primary);
-      margin-bottom: 1rem;
-    }
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-bottom: 0.35rem;
-      font-weight: 500;
-    }
-    input[type="text"], select, textarea {
-      width: 100%;
-      background: var(--md-sys-color-surface-container-high);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      color: var(--md-sys-color-on-surface);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--md-sys-color-primary);
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      border: none;
-      padding: 0.75rem 1.5rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.9; }
-    .btn-secondary {
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-primary);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      margin-top: 0.5rem;
-    }
-    .results-panel {
-      min-height: 480px;
-    }
-    .status-bar {
-      display: flex;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-bottom: 1rem;
-    }
-    pre.output-view {
-      background: #090a0f;
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 12px;
-      padding: 1.25rem;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
-      max-height: 540px;
-      white-space: pre-wrap;
-    }
-  </style>
-</head>
-<body>
-  <header class="app-header">
-    <div class="app-title">
-      <span>&#x1F50D; DeepSearch Research Studio</span>
-      <span class="badge">Material 3</span>
-      <span class="badge">Zero Dependencies</span>
-    </div>
-    <div id="health-badge" class="badge" style="background:#1b4d2e; color:#a6cc70;">System Online</div>
-  </header>
-
-  <div class="grid">
-    <aside class="panel">
-      <h2>Research Parameters</h2>
-      <div class="form-group">
-        <label for="topic-input">Investigation Topic</label>
-        <input type="text" id="topic-input" placeholder="e.g., Quantum Computing Fault Tolerance" value="Autonomous AI Agent Architecture">
-      </div>
-      <div class="form-group">
-        <label for="depth-select">Investigation Depth</label>
-        <select id="depth-select">
-          <option value="quick">Quick (3 Angles &bull; Fast)</option>
-          <option value="deep" selected>Deep (5 Angles &bull; Comprehensive)</option>
-          <option value="exhaustive">Exhaustive (8 Angles &bull; Maximum)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="format-select">Report Output Format</label>
-        <select id="format-select">
-          <option value="markdown" selected>Markdown (GitHub Flavored)</option>
-          <option value="html">Material 3 HTML</option>
-          <option value="json">Structured JSON</option>
-        </select>
-      </div>
-      <button class="btn" id="run-btn" onclick="executeResearch()">Execute Deep Research</button>
-      <button class="btn btn-secondary" id="plan-btn" onclick="generatePlan()">Generate Research Plan</button>
-      <button class="btn btn-secondary" id="bundle-btn" onclick="downloadBundle()">Download ZIP Bundle</button>
-    </aside>
-
-    <main class="panel results-panel">
-      <div class="status-bar">
-        <span id="status-text">Ready for investigation</span>
-        <span id="timing-text"></span>
-      </div>
-      <pre id="output" class="output-view">Ready. Enter a topic and click 'Execute Deep Research' or 'Generate Research Plan'.</pre>
-    </main>
-  </div>
-
-  <script>
-    let currentReport = null;
-
-    async function executeResearch() {
-      const topic = document.getElementById('topic-input').value.trim();
-      const depth = document.getElementById('depth-select').value;
-      const format = document.getElementById('format-select').value;
-      if (!topic) return alert('Please enter a research topic.');
-
-      document.getElementById('status-text').innerText = 'Synthesizing multi-angle deep research...';
-      document.getElementById('output').innerText = 'Investigating and corroborating across angles...';
-      const t0 = performance.now();
-
-      try {
-        const resp = await fetch('/api/research', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic, depth, format })
-        });
-        const data = await resp.json();
-        currentReport = data.report_data || data;
-        const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
-        document.getElementById('status-text').innerText = 'Research synthesis complete';
-        document.getElementById('timing-text').innerText = `Completed in ${elapsed}s`;
-        
-        if (data.rendered) {
-          document.getElementById('output').innerText = data.rendered;
-        } else {
-          document.getElementById('output').innerText = JSON.stringify(data, null, 2);
-        }
-      } catch (err) {
-        document.getElementById('status-text').innerText = 'Error executing research';
-        document.getElementById('output').innerText = 'Error: ' + err.message;
-      }
-    }
-
-    async function generatePlan() {
-      const topic = document.getElementById('topic-input').value.trim();
-      const depth = document.getElementById('depth-select').value;
-      if (!topic) return alert('Please enter a topic for planning.');
-
-      document.getElementById('status-text').innerText = 'Generating investigative angles...';
-      try {
-        const resp = await fetch('/api/plan', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic, depth })
-        });
-        const data = await resp.json();
-        document.getElementById('status-text').innerText = 'Plan generated';
-        document.getElementById('output').innerText = JSON.stringify(data, null, 2);
-      } catch (err) {
-        document.getElementById('output').innerText = 'Error: ' + err.message;
-      }
-    }
-
-    async function downloadBundle() {
-      if (!currentReport) {
-        // Run quick research first if none exists
-        await executeResearch();
-      }
-      const topic = document.getElementById('topic-input').value.trim() || 'research-bundle';
-      try {
-        const resp = await fetch('/api/export-bundle', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ report: currentReport, topic })
-        });
-        const blob = await resp.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `deepsearch-${topic.toLowerCase().replace(/\\s+/g, '-')}-bundle.zip`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      } catch (err) {
-        alert('Bundle export failed: ' + err.message);
-      }
-    }
-  </script>
-</body>
-</html>"""
+STRICT_CSP = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob:; "
+    "font-src 'self' data:; "
+    "connect-src 'self'; "
+    "frame-ancestors 'self' http://127.0.0.1:* http://localhost:*"
+)
 
 
 # =====================================================================
-# DeepSearch HTTP Request Handler
+# Security & Path Helpers
 # =====================================================================
+
+def _has_traversal_syntax(raw_path: str) -> bool:
+    """Detect raw or percent-encoded path traversal / drive-letter / backslash attempts."""
+    raw = str(raw_path or "")
+    decoded = urllib.parse.unquote(raw)
+    for candidate in (raw, decoded):
+        if "\\" in candidate or "\x00" in candidate:
+            return True
+        parts = [p for p in candidate.split("/") if p]
+        if any(p == ".." for p in parts):
+            return True
+        if parts and ":" in parts[0]:
+            return True
+    return False
+
 
 def _safe_rel(raw: str) -> str:
-    """Request path -> safe relative path inside a static dir; '' (index) if it
-    tries to climb out with '..' or is absolute. Raw request paths are not normalised."""
-    from urllib.parse import unquote
-    rel = unquote(str(raw or "")).replace("\\", "/").lstrip("/")
+    """Request path -> safe relative path inside a static dir; '' if it tries to
+    climb out with '..' or is absolute/Windows-drive prefixed."""
+    rel = urllib.parse.unquote(str(raw or "")).replace("\\", "/").lstrip("/")
     parts = [p for p in rel.split("/") if p not in ("", ".")]
     if any(p == ".." for p in parts) or ":" in (parts[0] if parts else ""):
         return ""
     return "/".join(parts)
 
 
-def _is_local_origin(origin) -> bool:
-    """True for no Origin (CLI/curl/same-origin GET) or a localhost origin."""
+def _is_loopback_host(host_header: Optional[str]) -> bool:
+    """Validate that the HTTP Host header targets loopback only (DNS-rebinding guard)."""
+    if not host_header:
+        return False
+    h = host_header.strip().lower()
+    if any(c in h for c in (" ", "\t", "\r", "\n", "/", "@")):
+        return False
+    if h.startswith("["):
+        # IPv6 bracket form: [::1] or [::1]:port
+        if h == "[::1]":
+            return True
+        if h.startswith("[::1]:"):
+            port_s = h[6:]
+            return port_s.isdigit() and 1 <= int(port_s) <= 65535
+        return False
+    if ":" in h:
+        host_part, port_part = h.rsplit(":", 1)
+        if not (port_part.isdigit() and 1 <= int(port_part) <= 65535):
+            return False
+    else:
+        host_part = h
+    return host_part in ("127.0.0.1", "localhost")
+
+
+def _is_local_origin(
+    origin: Optional[str],
+    allowed_ports: Optional[Iterable[int]] = None,
+) -> bool:
+    """True for absent Origin (CLI/curl/same-origin) or an exact-port loopback origin.
+
+    Default allowed ports are {8122, 3000} (DeepSearch daemon + Zoth Studio).
+    Explicitly rejects port-suffix spoofs (e.g. :81220, :181220), arbitrary local
+    ports (:8080, :9000), and all remote origins.
+    """
     if not origin:
         return True
-    from urllib.parse import urlparse
+    if not isinstance(origin, str):
+        return False
+    ports: Set[int] = set(allowed_ports) if allowed_ports is not None else {DEFAULT_PORT, STUDIO_PORT}
     try:
-        u = urlparse(origin)
+        u = urllib.parse.urlparse(origin.strip())
     except Exception:
         return False
-    return u.scheme in ("http", "https") and (u.hostname or "") in ("localhost", "127.0.0.1", "::1")
+    if u.scheme not in ("http", "https"):
+        return False
+    if (u.hostname or "").lower() not in ("localhost", "127.0.0.1", "::1"):
+        return False
+    if u.path not in ("", "/") or u.query or u.fragment or u.username or u.password:
+        return False
+    try:
+        port = u.port
+    except ValueError:
+        return False
+    return port in ports
 
 
-def _cors_origin(handler) -> str:
-    """Echo the Origin only when it is local; never '*'."""
-    origin = handler.headers.get("Origin", "")
-    return origin if origin and _is_local_origin(origin) else "http://127.0.0.1"
+def _sanitize_slug(topic: str) -> str:
+    """Sanitize a topic string for safe Content-Disposition attachment filenames."""
+    slug = re.sub(r"[^a-z0-9_-]+", "-", str(topic or "").lower()).strip("-_")
+    return slug[:48] or "research-dossier"
 
+
+def _find_public_dir() -> Optional[str]:
+    """Locate the public/ static directory cleanly."""
+    candidates = [
+        os.path.realpath(os.path.join(os.path.dirname(__file__), "..", "..", "public")),
+        os.path.realpath(os.path.join(os.getcwd(), "public")),
+        os.path.realpath(os.path.join(os.path.dirname(__file__), "public")),
+    ]
+    for p in candidates:
+        if os.path.isdir(p):
+            return p
+    return None
+
+
+class _HardenedHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+# =====================================================================
+# DeepSearch HTTP Request Handler
+# =====================================================================
 
 class DeepSearchRequestHandler(BaseHTTPRequestHandler):
-    """HTTP Request Handler for DeepSearch Studio and REST APIs."""
+    """Hardened HTTP Request Handler for DeepSearch Studio and REST APIs."""
 
     server_version = f"{SERVER_NAME}/{SERVER_VERSION}"
 
-    def _set_cors_headers(self) -> None:
-        self.send_header("Access-Control-Allow-Origin", _cors_origin(self))
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+    def _allowed_origin_ports(self) -> Set[int]:
+        ports = {DEFAULT_PORT, STUDIO_PORT}
+        try:
+            active_port = int(self.server.server_port)
+            if active_port > 0:
+                ports.add(active_port)
+        except Exception:
+            pass
+        return ports
 
-    def _send_json(self, data: Any, status: int = 200) -> None:
+    def _is_trusted_origin(self) -> bool:
+        origin = self.headers.get("Origin")
+        return _is_local_origin(origin, allowed_ports=self._allowed_origin_ports())
+
+    def _send_security_and_cors_headers(self) -> None:
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("Content-Security-Policy", STRICT_CSP)
+        self.send_header("Vary", "Origin")
+
+        origin = self.headers.get("Origin")
+        if origin and self._is_trusted_origin():
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+
+    def _check_host(self) -> bool:
+        if not _is_loopback_host(self.headers.get("Host")):
+            self._send_json(
+                {"error": "Forbidden Host header (loopback only)", "status": 403},
+                status=403,
+            )
+            return False
+        return True
+
+    def _send_json(self, data: Any, status: int = 200, *, head_only: bool = False) -> None:
         payload = json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(payload)))
-        self._set_cors_headers()
+        self._send_security_and_cors_headers()
         self.end_headers()
-        self.wfile.write(payload)
+        if not head_only:
+            self.wfile.write(payload)
 
-    def _send_error_json(self, message: str, status: int = 400) -> None:
-        self._send_json({"error": message, "status": status}, status=status)
+    def _send_error_json(self, message: str, status: int = 400, *, head_only: bool = False) -> None:
+        self._send_json({"error": message, "status": status}, status=status, head_only=head_only)
 
-    def _read_json_body(self) -> Optional[Dict[str, Any]]:
+    def _read_json_body(self) -> Tuple[Optional[Dict[str, Any]], Optional[Tuple[int, str]]]:
+        """Read and parse JSON body with strict 1 MiB cap.
+
+        Returns (body_dict, None) on success or (None, (status_code, error_message)) on failure.
+        """
         content_length_header = self.headers.get("Content-Length")
-        if not content_length_header:
-            return {}
+        if content_length_header is None:
+            return {}, None
         try:
-            length = int(content_length_header)
+            length = int(content_length_header.strip())
+        except ValueError:
+            return None, (400, "Invalid Content-Length header")
+        if length < 0:
+            return None, (400, "Negative Content-Length header")
+        if length > MAX_BODY_BYTES:
+            self.close_connection = True
+            return None, (413, f"Payload exceeds {MAX_BODY_BYTES} byte limit (1 MiB)")
+        if length == 0:
+            return {}, None
+
+        try:
             raw_data = self.rfile.read(length).decode("utf-8")
             if not raw_data.strip():
-                return {}
-            return json.loads(raw_data)
+                return {}, None
+            parsed = json.loads(raw_data)
+            if not isinstance(parsed, dict):
+                return None, (400, "JSON request body must be an object")
+            return parsed, None
         except Exception as e:
-            logger.warning(f"Error parsing JSON request body: {e}")
-            return None
+            logger.warning("Error parsing JSON request body: %s", e)
+            return None, (400, "Invalid JSON payload in request body")
+
+    def _health_payload(self) -> Dict[str, Any]:
+        return {
+            "status": "ok",
+            "healthy": True,
+            "service": SERVER_NAME,
+            "name": SERVER_NAME,
+            "version": SERVER_VERSION,
+            "port": getattr(self.server, "server_port", DEFAULT_PORT),
+            "sovereign": True,
+            "engine": "5-Stage Tree-of-Thought Research, Citation DAG & Contradiction Synthesis",
+            "uptime_seconds": round(time.time() - SERVER_START_TIME, 2),
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+
+    def _stats_payload(self) -> Dict[str, Any]:
+        return {
+            "service": SERVER_NAME,
+            "version": SERVER_VERSION,
+            "pipeline_stages": 5,
+            "mcp_tools": 7,
+            "ssrf_guard": "active",
+            "max_body_bytes": MAX_BODY_BYTES,
+            "max_topic_length": MAX_TOPIC_LENGTH,
+            "uptime_seconds": round(time.time() - SERVER_START_TIME, 2),
+        }
 
     def do_OPTIONS(self) -> None:
-        """Handle CORS preflight requests."""
+        """Handle CORS preflight requests with exact-port loopback validation."""
+        if not self._check_host():
+            return
+        origin = self.headers.get("Origin")
+        if origin and not self._is_trusted_origin():
+            self._send_error_json("Cross-origin preflight blocked", status=403)
+            return
         self.send_response(204)
-        self._set_cors_headers()
+        self.send_header("Content-Length", "0")
+        self._send_security_and_cors_headers()
+        if not origin:
+            self.send_header("Allow", "GET, HEAD, POST, OPTIONS")
         self.end_headers()
+
+    def do_HEAD(self) -> None:
+        """Handle HEAD requests cleanly with full security headers and zero body."""
+        if not self._check_host():
+            return
+        self._handle_get_or_head(head_only=True)
 
     def do_GET(self) -> None:
         """Route GET requests for static assets and REST API endpoints."""
+        if not self._check_host():
+            return
+        self._handle_get_or_head(head_only=False)
+
+    def _handle_get_or_head(self, *, head_only: bool) -> None:
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         query_params = urllib.parse.parse_qs(parsed.query)
 
-        # REST API Routes
-        if path == "/api/health":
-            self._send_json({
-                "status": "ok",
-                "name": SERVER_NAME,
-                "version": SERVER_VERSION,
-                "uptime_seconds": round(time.time() - SERVER_START_TIME, 2),
-                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            })
+        # Reject path traversal on any path immediately with 403 JSON
+        if _has_traversal_syntax(path):
+            self._send_error_json("Path traversal forbidden", status=403, head_only=head_only)
             return
 
-        elif path == "/api/diagnostics":
-            check_net = query_params.get("network", ["true"])[0].lower() == "true"
+        if path in ("/health", "/api/health"):
+            self._send_json(self._health_payload(), status=200, head_only=head_only)
+            return
+
+        if path in ("/api/stats", "/stats"):
+            self._send_json(self._stats_payload(), status=200, head_only=head_only)
+            return
+
+        if path == "/api/diagnostics":
+            check_net = query_params.get("network", ["false"])[0].lower() == "true"
             diag = deepsearch_get_diagnostics(include_network_check=check_net)
-            self._send_json(diag)
+            self._send_json(diag, status=200, head_only=head_only)
             return
 
-        elif path == "/api/mcp/config":
+        if path == "/api/mcp/config":
             client_name = query_params.get("client", ["claude_desktop"])[0]
             py_path = query_params.get("python", [sys.executable or "python3"])[0]
             cfg = generate_mcp_client_config(client_name=client_name, python_path=py_path)
-            self._send_json({
-                "client": client_name,
-                "config": cfg,
-            })
+            self._send_json({"client": client_name, "config": cfg}, status=200, head_only=head_only)
             return
 
-        elif path in ("/api/evidence-graph", "/api/provenance"):
-            from deepsearch_research_agent.mcp_server import deepsearch_evidence_graph
+        if path in ("/api/evidence-graph", "/api/provenance"):
             include_svg = query_params.get("svg", ["false"])[0].lower() == "true"
             res = deepsearch_evidence_graph(include_svg=include_svg)
-            self._send_json(res)
+            self._send_json(res, status=200, head_only=head_only)
             return
 
-        # Static File Routing
-        self._serve_static_or_ui(path)
+        self._serve_static(path, head_only=head_only)
 
     def do_POST(self) -> None:
-        """Route POST requests for research, planning, fetching, and exporting."""
-
-        if not _is_local_origin(self.headers.get("Origin")):
-
-            self.send_error(403, "Cross-origin request blocked")
-
+        """Route POST requests for planning, research, fetching, corroboration, and export."""
+        if not self._check_host():
             return
+        if not self._is_trusted_origin():
+            self._send_error_json("Cross-origin POST request blocked", status=403)
+            return
+
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
-        body = self._read_json_body()
 
-        if body is None:
-            self._send_error_json("Invalid JSON payload in request body", status=400)
+        if _has_traversal_syntax(path):
+            self._send_error_json("Path traversal forbidden", status=403)
             return
+
+        body, err = self._read_json_body()
+        if err is not None:
+            status_code, msg = err
+            self._send_error_json(msg, status=status_code)
+            return
+        assert body is not None
 
         try:
             if path == "/api/plan":
-                topic = body.get("topic", "")
-                depth = body.get("depth", "deep")
+                topic = str(body.get("topic", body.get("query", ""))).strip()
+                depth = str(body.get("depth", "deep"))
                 focus_areas = body.get("focus_areas")
                 if not topic:
                     self._send_error_json("Field 'topic' is required", status=400)
+                    return
+                if len(topic) > MAX_TOPIC_LENGTH:
+                    self._send_error_json(f"Field 'topic' exceeds {MAX_TOPIC_LENGTH} characters", status=400)
                     return
                 res = deepsearch_plan(topic=topic, depth=depth, focus_areas=focus_areas)
                 self._send_json(res)
 
             elif path == "/api/research":
-                topic = body.get("topic", "")
-                depth = body.get("depth", "deep")
-                out_format = body.get("format", "markdown")
+                topic = str(body.get("topic", body.get("query", ""))).strip()
+                depth = str(body.get("depth", "deep"))
+                out_format = str(body.get("format", "markdown"))
                 max_sources = int(body.get("max_sources", 5))
                 if not topic:
                     self._send_error_json("Field 'topic' is required", status=400)
+                    return
+                if len(topic) > MAX_TOPIC_LENGTH:
+                    self._send_error_json(f"Field 'topic' exceeds {MAX_TOPIC_LENGTH} characters", status=400)
                     return
                 res = deepsearch_execute(topic=topic, depth=depth, format=out_format, max_sources=max_sources)
                 self._send_json(res)
 
             elif path == "/api/fetch":
-                url = body.get("url", "")
+                url = str(body.get("url", "")).strip()
                 raw = bool(body.get("raw", False))
-                timeout = int(body.get("timeout", 10))
+                timeout = max(1, min(int(body.get("timeout", 10)), 20))
                 if not url:
                     self._send_error_json("Field 'url' is required", status=400)
                     return
-                res = deepsearch_fetch(url=url, raw=raw, timeout=timeout)
-                self._send_json(res)
+                try:
+                    res = deepsearch_fetch(url=url, raw=raw, timeout=timeout)
+                    self._send_json(res)
+                except SSRFBlockedError as ssrf_err:
+                    self._send_error_json(str(ssrf_err), status=403)
+                except ValueError as val_err:
+                    self._send_error_json(str(val_err), status=400)
 
             elif path == "/api/corroborate":
                 sources = body.get("sources", [])
                 claim = body.get("claim")
                 topic = body.get("topic")
-                if not sources:
-                    self._send_error_json("Field 'sources' must contain at least one item", status=400)
+                if topic and len(str(topic)) > MAX_TOPIC_LENGTH:
+                    self._send_error_json(f"Field 'topic' exceeds {MAX_TOPIC_LENGTH} characters", status=400)
+                    return
+                if not sources or not isinstance(sources, list):
+                    self._send_error_json("Field 'sources' must be a non-empty list", status=400)
                     return
                 res = deepsearch_corroborate(sources=sources, claim=claim, topic=topic)
                 self._send_json(res)
 
             elif path == "/api/export":
+                if body.get("output_path"):
+                    self._send_error_json(
+                        "Remote 'output_path' filesystem writes are forbidden over HTTP API",
+                        status=403,
+                    )
+                    return
                 report_data = body.get("report", body.get("report_data", {}))
-                out_format = body.get("format", "markdown")
-                output_path = body.get("output_path")
+                out_format = str(body.get("format", "markdown"))
                 if not report_data:
                     self._send_error_json("Field 'report' is required", status=400)
                     return
-                res = deepsearch_export_report(report_data=report_data, format=out_format, output_path=output_path)
+                res = deepsearch_export_report(report_data=report_data, format=out_format, output_path=None)
                 self._send_json(res)
 
             elif path in ("/api/evidence-graph", "/api/provenance"):
-                from deepsearch_research_agent.mcp_server import deepsearch_evidence_graph
                 res = deepsearch_evidence_graph(
                     nodes=body.get("nodes"),
                     edges=body.get("edges"),
@@ -515,34 +462,41 @@ class DeepSearchRequestHandler(BaseHTTPRequestHandler):
 
             elif path == "/api/export-bundle":
                 report_data = body.get("report", body.get("report_data", {}))
-                topic = body.get("topic", report_data.get("topic", "research-dossier"))
+                topic = str(body.get("topic", report_data.get("topic", "research-dossier") if isinstance(report_data, dict) else "research-dossier")).strip()
+                if len(topic) > MAX_TOPIC_LENGTH:
+                    self._send_error_json(f"Field 'topic' exceeds {MAX_TOPIC_LENGTH} characters", status=400)
+                    return
                 if not report_data:
-                    # Auto-generate if only topic provided
-                    report_data = deepsearch_execute(topic=topic, depth="deep", format="json")
+                    report_data = deepsearch_execute(topic=topic or "Research Dossier", depth="deep", format="json")
 
-                # Generate ZIP bundle in memory
                 zip_bytes = self._create_bundle_zip(report_data, topic)
-                safe_filename = f"deepsearch-{topic.lower().replace(' ', '-')}-bundle.zip"
+                safe_slug = _sanitize_slug(topic)
+                safe_filename = f"deepsearch-{safe_slug}-bundle.zip"
 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/zip")
                 self.send_header("Content-Disposition", f'attachment; filename="{safe_filename}"')
                 self.send_header("Content-Length", str(len(zip_bytes)))
-                self._set_cors_headers()
+                self._send_security_and_cors_headers()
                 self.end_headers()
                 self.wfile.write(zip_bytes)
 
             else:
                 self._send_error_json(f"Endpoint '{path}' not found", status=404)
 
+        except ValueError as ve:
+            self._send_error_json(str(ve), status=400)
+        except PermissionError as pe:
+            self._send_error_json(str(pe), status=403)
         except Exception as e:
-            logger.error(f"Error handling POST {path}: {e}", exc_info=True)
+            logger.error("Error handling POST %s: %s", path, e, exc_info=True)
             self._send_error_json(f"Internal server error: {str(e)}", status=500)
 
     def _create_bundle_zip(self, report_data: Dict[str, Any], topic: str) -> bytes:
-        """Create a complete research export ZIP bundle."""
+        """Create a complete research export ZIP bundle (Markdown, HTML, JSON, BibTeX)."""
         md_export = deepsearch_export_report(report_data, format="markdown")
         html_export = deepsearch_export_report(report_data, format="html")
+        bib_export = deepsearch_export_report(report_data, format="bibtex")
         json_export = json.dumps(report_data, indent=2, ensure_ascii=False)
 
         sources_json = json.dumps(report_data.get("sources", []), indent=2, ensure_ascii=False)
@@ -551,16 +505,17 @@ class DeepSearchRequestHandler(BaseHTTPRequestHandler):
 
         readme_content = f"""# DeepSearch Research Dossier: {topic}
 
-Autonomous Multi-Perspective Deep Research & Verification Export Bundle.
+Autonomous Multi-Perspective Deep Research & Verification Export Bundle (v{SERVER_VERSION}).
 Generated: {report_data.get('generated_at', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))}
 
-## Bundle Contents:
+## Bundle Contents
 1. `report.md` - Full research report in GitHub-flavored Markdown
-2. `report.html` - Interactive Material 3 standalone report with styling
-3. `report.json` - Complete raw research dossier in structured JSON
-4. `sources.json` - Normalized references and citation excerpts
-5. `metrics.json` - Analytical verification metrics, consensus rating, duration
-6. `corroboration.json` - Multi-source cross-validation matrix
+2. `report.html` - Standalone HTML report (XSS-escaped)
+3. `report.json` - Complete structured JSON research dossier
+4. `citations.bib` - BibTeX bibliography entries
+5. `sources.json` - Normalized references and credibility scores
+6. `metrics.json` - Consensus and verification metrics
+7. `corroboration.json` - Cross-source stance corroboration matrix
 """
 
         buffer = io.BytesIO()
@@ -569,6 +524,7 @@ Generated: {report_data.get('generated_at', time.strftime('%Y-%m-%dT%H:%M:%SZ', 
             zf.writestr("report.md", md_export["content"])
             zf.writestr("report.html", html_export["content"])
             zf.writestr("report.json", json_export)
+            zf.writestr("citations.bib", bib_export["content"])
             zf.writestr("sources.json", sources_json)
             zf.writestr("metrics.json", metrics_json)
             zf.writestr("corroboration.json", corroboration_json)
@@ -576,70 +532,75 @@ Generated: {report_data.get('generated_at', time.strftime('%Y-%m-%dT%H:%M:%SZ', 
         buffer.seek(0)
         return buffer.getvalue()
 
-    def _serve_static_or_ui(self, path: str) -> None:
-        """Serve files from public/ directory or fallback to embedded Material 3 UI."""
-        # Locate public directory relative to repo root or package
-        possible_public_dirs = [
-            os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "public")),
-            os.path.abspath(os.path.join(os.getcwd(), "public")),
-            os.path.abspath(os.path.join(os.path.dirname(__file__), "public")),
-        ]
+    def _serve_static(self, path: str, *, head_only: bool = False) -> None:
+        """Serve verified static files from public/ with strict containment."""
+        public_dir = _find_public_dir()
+        if not public_dir:
+            self._send_error_json("Static frontend directory not found", status=500, head_only=head_only)
+            return
 
-        public_dir = None
-        for p in possible_public_dirs:
-            if os.path.isdir(p):
-                public_dir = p
-                break
+        real_public = os.path.realpath(public_dir)
 
         if path in ("/", "/index.html", ""):
-            index_path = os.path.join(public_dir, "index.html") if public_dir else None
-            if index_path and os.path.isfile(index_path):
-                self._serve_file(index_path)
+            index_path = os.path.realpath(os.path.join(real_public, "index.html"))
+            if os.path.commonpath([real_public, index_path]) == real_public and os.path.isfile(index_path):
+                self._serve_file(index_path, head_only=head_only)
                 return
-            else:
-                # Serve embedded Google Material 3 UI
-                body = EMBEDDED_STUDIO_HTML.encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self._set_cors_headers()
-                self.end_headers()
-                self.wfile.write(body)
-                return
+            self._send_error_json("index.html not found", status=404, head_only=head_only)
+            return
 
-        # Serve static asset from public directory
-        if public_dir:
-            clean_rel_path = _safe_rel(path)
-            file_path = os.path.abspath(os.path.join(public_dir, clean_rel_path))
-            # Security check: directory traversal protection
-            if file_path.startswith(public_dir) and os.path.isfile(file_path):
-                self._serve_file(file_path)
-                return
+        clean_rel = _safe_rel(path)
+        if not clean_rel:
+            self._send_error_json("Forbidden path", status=403, head_only=head_only)
+            return
 
-        self._send_error_json(f"File '{path}' not found", status=404)
+        target_path = os.path.realpath(os.path.join(real_public, clean_rel))
+        try:
+            in_bounds = os.path.commonpath([real_public, target_path]) == real_public
+        except ValueError:
+            in_bounds = False
 
-    def _serve_file(self, filepath: str) -> None:
-        """Serve a filesystem file with appropriate MIME type."""
+        if not in_bounds:
+            self._send_error_json("Path traversal forbidden", status=403, head_only=head_only)
+            return
+
+        # Block directory listings (e.g. /assets/ or /assets) with 403 JSON
+        if os.path.isdir(target_path) or path.endswith("/"):
+            self._send_error_json("Directory listing forbidden", status=403, head_only=head_only)
+            return
+
+        if os.path.isfile(target_path):
+            self._serve_file(target_path, head_only=head_only)
+            return
+
+        self._send_error_json(f"Resource '{path}' not found", status=404, head_only=head_only)
+
+    def _serve_file(self, filepath: str, *, head_only: bool = False) -> None:
+        """Serve a single filesystem file with security headers and MIME type."""
         try:
             mime_type, _ = mimetypes.guess_type(filepath)
             if mime_type is None:
                 mime_type = "application/octet-stream"
+            if any(tok in mime_type for tok in ("text", "json", "javascript", "xml", "svg")):
+                content_type = f"{mime_type}; charset=utf-8"
+            else:
+                content_type = mime_type
 
             with open(filepath, "rb") as f:
                 content = f.read()
 
             self.send_response(200)
-            self.send_header("Content-Type", f"{mime_type}; charset=utf-8" if "text" in mime_type or "json" in mime_type or "javascript" in mime_type else mime_type)
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(content)))
-            self._set_cors_headers()
+            self._send_security_and_cors_headers()
             self.end_headers()
-            self.wfile.write(content)
+            if not head_only:
+                self.wfile.write(content)
         except Exception as e:
-            self._send_error_json(f"Error serving file: {str(e)}", status=500)
+            self._send_error_json(f"Error serving file: {str(e)}", status=500, head_only=head_only)
 
     def log_message(self, format: str, *args: Any) -> None:
-        """Custom clean logging format."""
-        logger.info(f"{self.address_string()} - - [{self.log_date_time_string()}] {format % args}")
+        logger.info("%s - - [%s] %s", self.address_string(), self.log_date_time_string(), format % args)
 
 
 # =====================================================================
@@ -647,21 +608,15 @@ Generated: {report_data.get('generated_at', time.strftime('%Y-%m-%dT%H:%M:%SZ', 
 # =====================================================================
 
 def run_ui_server(
-    host: str = "127.0.0.1",
-    port: int = 8096,
-    open_browser: bool = False
+    host: str = DEFAULT_HOST,
+    port: int = DEFAULT_PORT,
+    open_browser: bool = False,
 ) -> ThreadingHTTPServer:
-    """Start and run the DeepSearch Threading HTTPServer."""
-    server_address = (host, port)
-    httpd = ThreadingHTTPServer(server_address, DeepSearchRequestHandler)
-
-    url = f"http://{'localhost' if host in ('0.0.0.0', '127.0.0.1') else host}:{port}"
-    print(f"\n=======================================================")
-    print(f" DeepSearch Research Studio (Material 3 UI)")
-    print(f" URL:  {url}")
-    print(f" Port: {port} | Host: {host}")
-    print(f" Mode: Pure Python Stdlib (Zero External Dependencies)")
-    print(f"=======================================================\n")
+    """Start and return the hardened DeepSearch ThreadingHTTPServer."""
+    httpd = _HardenedHTTPServer((host, port), DeepSearchRequestHandler)
+    actual_port = httpd.server_port
+    url = f"http://{'127.0.0.1' if host in ('0.0.0.0', '127.0.0.1') else host}:{actual_port}"
+    print(f"DeepSearch Research Agent & Studio v{SERVER_VERSION} listening on {url}")
 
     if open_browser:
         import webbrowser
@@ -673,11 +628,21 @@ def run_ui_server(
     return httpd
 
 
+start_server = run_ui_server
+
+
 if __name__ == "__main__":
-    port_num = int(sys.argv[1]) if len(sys.argv) > 1 else 8096
-    server = run_ui_server(port=port_num)
+    import argparse
+    ap = argparse.ArgumentParser(description=f"DeepSearch Research Studio Server v{SERVER_VERSION}")
+    ap.add_argument("--host", default=DEFAULT_HOST)
+    ap.add_argument("--port", type=int, default=DEFAULT_PORT)
+    ap.add_argument("--open", action="store_true")
+    cli_args = ap.parse_args()
+    server = run_ui_server(host=cli_args.host, port=cli_args.port, open_browser=cli_args.open)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nShutting down DeepSearch Research Studio server...")
         server.shutdown()
+    finally:
+        server.server_close()

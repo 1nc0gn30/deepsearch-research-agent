@@ -1,190 +1,116 @@
 <div align="center">
-  <img src="assets/hero-banner.svg" alt="DeepSearch Research Agent &amp; Studio Banner" width="100%" />
+  <img src="assets/hero-banner.svg" alt="DeepSearch Research Agent &amp; Studio v2.6.0 Banner" width="100%" />
 </div>
 
-# DeepSearch Research Agent & Studio
+# DeepSearch Research Agent & Studio (`v2.6.0`)
 
-[![CI](https://github.com/1nc0gn30/deepsearch-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/1nc0gn30/deepsearch-research-agent/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-0-success.svg)](pyproject.toml)
 [![Zoth Studio Dossier](https://img.shields.io/badge/Zoth%20Studio-Dossier-D4AF37.svg)](https://zoth.nullai.tech/tools/deepsearch-research-agent)
 
-Zero-dependency multi-source deep research agent, grounded citation graph analyzer, contradiction detector, and synthesis engine built on the Python 3.9+ standard library. Ships with a standalone offline-ready Deep Research Studio web interface on loopback port `127.0.0.1:8122`, a full CLI (`deepsearch`), and a JSON-RPC 2.0 Model Context Protocol (MCP) server.
+Zero-dependency multi-source deep research agent, Tree-of-Thought query planner, directed citation-provenance graph analyzer, cross-source contradiction detector, and dual-theme DeepSearch Studio built on the Python 3.9+ standard library. Ships with a hardened loopback REST + Web UI server on `127.0.0.1:8122`, a unified ZothOS CLI (`deepsearch-research-agent` / `deepsearch`), a Unicode `U+2800` Braille citation-DAG TUI, and a JSON-RPC 2.0 Model Context Protocol (MCP) server exposing 7 tools.
 
-Engineered by **1nc0gn30** ([@1nc0gn30](https://github.com/1nc0gn30), [1nc0gn30.si](https://1nc0gn30.si)) • **NullAI** ([nullai.tech](https://nullai.tech)).
-
----
-
-## Overview
-
-- **Zero Runtime Dependencies**: Pure Python 3.9+ standard library core (`urllib`, `html.parser`, `http.server`, `json`, `dataclasses`, `concurrent.futures`) paired with a self-contained browser UI.
-- **Recursive Query Decomposition**: Tree-of-Thought query planner (`planner.py`) decomposes research questions into targeted sub-queries with configurable depth (`quick`, `standard`, `deep`, `exhaustive`).
-- **Evidence Provenance & Citation Graph**: Tracks claim lineage, domain authority scores, credibility tiers, and circular citation loops (`evidence_graph.py`).
-- **Dialectical Contradiction Detection**: Cross-validates quantitative and qualitative assertions across sources (`contradiction_detector.py`) to classify claims as `Verified`, `Contested`, or `Refuted`.
-- **Multi-Format Report Export**: Synthesizes inline-cited Markdown, standalone HTML5, and machine-readable JSON bundles (`synthesizer.py`, `report_engine.py`).
-- **100% Free & Open Source**: Every workspace tab, citation export, CLI subcommand, and MCP tool is unlocked with zero telemetry. Optional community support is available via [Buy Us a Coffee (Stripe)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X).
+Engineered by Neal Frazier Tech ([`@1nc0gn30`](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech).
 
 ---
 
-## Architecture
+## What It Does
 
-```mermaid
-flowchart TD
-    subgraph Interfaces["Client & Agent Interfaces"]
-        CLI["CLI (deepsearch)"]
-        TUI["Unicode Braille TUI (bin/deepsearch-research-agent-tui)"]
-        Studio["Deep Research Studio (127.0.0.1:8122)"]
-        MCP["MCP JSON-RPC 2.0 Server (stdio)"]
-    end
-
-    subgraph Pipeline["5-Stage Research Pipeline"]
-        Plan["Stage 1: Query Planner (planner.py)"]
-        Crawl["Stage 2: Adaptive Evidence Crawler (crawler.py)"]
-        Graph["Stage 3: Provenance & Authority Graph (evidence_graph.py)"]
-        Verify["Stage 4: Contradiction Detector (contradiction_detector.py)"]
-        Synth["Stage 5: Grounded Synthesizer & Exporter (synthesizer.py / report_engine.py)"]
-    end
-
-    CLI --> Plan
-    TUI --> Plan
-    Studio --> Plan
-    MCP --> Plan
-    Plan --> Crawl --> Graph --> Verify --> Synth
-```
-
-Detailed architectural documentation is available in [`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md), [`docs/QUERY_PLANNING_GUIDE.md`](docs/QUERY_PLANNING_GUIDE.md), [`docs/MCP_GUIDE.md`](docs/MCP_GUIDE.md), and [`examples/`](examples/).
+- **5-Stage Deterministic Pipeline**: Tree-of-Thought query decomposition (`planner.py`) → SSRF-guarded extraction (`crawler.py` + `url_guard.py`) → fact/metric synthesis (`synthesizer.py`) → directed citation provenance DAG with DFS circular-citation detection & TrustRank authority (`evidence_graph.py`) + contradiction auditing (`contradiction_detector.py`) → multi-format report rendering (`report_engine.py`).
+- **Dual-Theme DeepSearch Studio (`127.0.0.1:8122`)**: Editorial Ivory Light Mode and Obsidian Gold Dark Mode with interactive citation-graph node lineage inspection, real-time `:8122/api/*` integration, and deterministic in-browser offline fallback.
+- **Hardened Local Security**: Loopback `Host` allowlist (`403`), exact-port CORS (`:8122` and Zoth Studio `:3000` only), all 4 security headers + strict zero-egress CSP, `1 MiB` `POST` body cap (`413`), SSRF + `file://` URL guard, XSS-escaped SVG/HTML renderers, and sanitized attachment headers.
+- **100% Free & Open Access**: Zero paywalls, zero telemetry, full Markdown / HTML / JSON / BibTeX / ZIP export unlocked by default.
 
 ---
 
 ## Quickstart
 
-### Clone and Install
-
 ```bash
 git clone https://github.com/1nc0gn30/deepsearch-research-agent.git
 cd deepsearch-research-agent
-python3 -m pip install -e ".[dev]"
-```
-
-### Launch Local Workstation (`127.0.0.1:8122`)
-
-```bash
-# Lightweight static + telemetry workbench on 127.0.0.1:8122
 python3 server.py --host 127.0.0.1 --port 8122
-
-# Full REST API + Deep Research Studio server on 127.0.0.1:8122
-python3 -m deepsearch_research_agent.cli serve --host 127.0.0.1 --port 8122
 ```
 
 Open `http://127.0.0.1:8122` in your browser, or view the Zoth Studio v2 dossier at [`https://zoth.nullai.tech/tools/deepsearch-research-agent`](https://zoth.nullai.tech/tools/deepsearch-research-agent).
 
 ---
 
-## CLI & MCP Usage
+## ZothOS CLI, Braille TUI & MCP Commands
 
-### CLI Subcommands (`deepsearch`)
+### CLI Subcommands (`deepsearch-research-agent` / `deepsearch`)
 
 ```bash
-# Inspect CLI options
-deepsearch --help
-
-# Generate a multi-stage Tree-of-Thought query plan
-deepsearch plan "Fault-tolerant logical qubit scaling 2026" --depth deep --json
-
-# Execute multi-perspective research and export Markdown / HTML / JSON
-deepsearch research "Enterprise MCP agent security patterns" --depth standard --output report.md
-
-# Fetch and extract clean text/Markdown from a URL
-deepsearch fetch https://example.com
-
-# Cross-validate claims and inspect citation provenance graphs
-deepsearch corroborate --help
-deepsearch provenance --help
-
-# Run multi-OS platform diagnostics
-deepsearch platform --json
-
-# Serve Deep Research Studio + REST API on loopback port 8122
-deepsearch serve --host 127.0.0.1 --port 8122
+deepsearch-research-agent --version
+deepsearch-research-agent --status --json
+deepsearch-research-agent plan "Fault-tolerant logical qubit scaling" --depth deep --json
+deepsearch-research-agent research "Linux eBPF zero-trust packet filtering" --depth deep --format markdown
+deepsearch-research-agent research "Post-quantum ML-DSA signatures" --format bibtex
+deepsearch-research-agent fetch https://example.com
+deepsearch-research-agent provenance --json
+deepsearch-research-agent platform --no-network --json
+deepsearch-research-agent serve --host 127.0.0.1 --port 8122
 ```
 
-### ZothOS v3.4.0 CLI & Braille TUI Integration
+### Unicode `U+2800` Braille Citation-DAG TUI
 
 ```bash
-# Unified Node/Electron launcher (delegates CLI flags or starts web mode on :8122)
-node bin/deepsearch.js --help
-node bin/deepsearch.js web
-
-# Unicode U+2800 Braille TUI & JSON telemetry
-python3 bin/deepsearch-research-agent-tui --json
-python3 bin/deepsearch-research-agent-tui --benchmark
+deepsearch-research-agent-tui --once
+deepsearch-research-agent-tui --topic "Byzantine consensus quorums" --json
 ```
 
-### Model Context Protocol (MCP) Server
-
-Start the stdio JSON-RPC 2.0 server (sample client configurations in [`examples/mcp-clients/`](examples/mcp-clients/)):
+### Model Context Protocol (MCP) Server (7 Tools)
 
 ```bash
-deepsearch mcp
-# or directly:
-python3 -m deepsearch_research_agent.mcp_server
+deepsearch-research-agent mcp
+deepsearch-research-agent mcp --tools
 ```
 
 Registered MCP tools:
-- `deepsearch` / `deepsearch_execute` — Execute end-to-end grounded multi-source research with inline citations.
-- `deepsearch_plan` — Decompose a research prompt into structured sub-queries and focus perspectives.
-- `deepsearch_fetch` — Retrieve and sanitize remote HTML/text documents with authority scoring.
-- `deepsearch_corroborate` — Evaluate consensus vs contradiction across extracted source claims.
-- `deepsearch_evidence_graph` — Construct provenance DAGs and detect circular citation loops.
-- `deepsearch_export_report` — Render synthesized research into Markdown, HTML, or JSON bundles.
-- `deepsearch_get_diagnostics` — Return runtime, platform, and engine health diagnostics.
+- `deepsearch_plan` — Decompose a topic into prioritized angles and Boolean/adversarial sub-queries.
+- `deepsearch_execute` — Execute the 5-stage synthesis pipeline (Markdown, HTML, JSON, or BibTeX).
+- `deepsearch_fetch` — SSRF-guarded HTTP/HTTPS fetch and clean HTML-to-Markdown extraction.
+- `deepsearch_corroborate` — Evaluate multi-source claim consensus and stance divergence.
+- `deepsearch_evidence_graph` — Build citation DAGs, detect circular reporting loops, and compute TrustRank authority.
+- `deepsearch_export_report` — Render structured dossiers into Markdown, XSS-escaped HTML, JSON, or BibTeX.
+- `deepsearch_get_diagnostics` — Return runtime, OS capabilities, and registered MCP tools.
 
 ---
 
-## REST API Endpoints
-
-When running `deepsearch serve --host 127.0.0.1 --port 8122` (or `python3 -m deepsearch_research_agent.ui_server --port 8122`):
+## Hardened REST API (`http://127.0.0.1:8122`)
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Service health status (`server.py` also exposes `/health` and `/api/stats`) |
-| `GET` | `/api/diagnostics` | Multi-OS runtime and engine diagnostics |
-| `GET` | `/api/mcp/config` | Ready-to-copy MCP JSON configs for Claude Desktop, Cursor, Cline, and Zed |
-| `POST` | `/api/plan` | Generate a structured research query plan |
-| `POST` | `/api/research` | Execute multi-source research and consensus synthesis |
-| `POST` | `/api/fetch` | Fetch and extract clean content from a target URL |
-| `POST` | `/api/corroborate` | Run dialectical claim corroboration and contradiction checks |
-| `POST` | `/api/export` | Export synthesized dossier as Markdown or HTML |
-| `POST` | `/api/export-bundle` | Export full machine-readable JSON research bundle |
-
-Mutating `POST` endpoints enforce local-origin CSRF verification (`127.0.0.1`, `localhost`, `::1`).
+| `GET`/`HEAD` | `/health`, `/api/health` | Service health status (`version: "2.6.0"`) |
+| `GET`/`HEAD` | `/api/stats` | Pipeline and security guard metrics |
+| `GET` | `/api/diagnostics` | Runtime environment & capability diagnostics |
+| `GET` | `/api/mcp/config` | Copyable MCP configs for Claude Desktop, Cursor, Cline, and Zed |
+| `POST` | `/api/plan` | Tree-of-Thought query plan generation |
+| `POST` | `/api/research` | Full 5-stage research synthesis (`markdown`, `html`, `json`, `bibtex`) |
+| `POST` | `/api/fetch` | SSRF-guarded URL fetch & extraction |
+| `POST` | `/api/corroborate` | Multi-source claim corroboration matrix |
+| `GET`/`POST` | `/api/evidence-graph` | Citation DAG analysis, cycle detection & safe SVG rendering |
+| `POST` | `/api/export` | Format conversion (JSON response only; remote `output_path` blocked with `403`) |
+| `POST` | `/api/export-bundle` | ZIP bundle export (`report.md`, `report.html`, `report.json`, `citations.bib`) |
 
 ---
 
 ## Testing & Verification
 
 ```bash
-# Run full unit, example, origin-guard, and UI regression test suite
-python3 -m pytest -q
-
-# Verify CLI & TUI entrypoints
-PYTHONPATH=src python3 -m deepsearch_research_agent.cli --help
-PYTHONPATH=src python3 -m deepsearch_research_agent.cli platform --json
-python3 bin/deepsearch-research-agent-tui --json
-
-# Secret & PII scan
-gitleaks detect --source . --no-banner --redact
+PYTHONPATH=src /opt/zothos-ai-env/bin/pytest -q
+PYTHONPATH=src python3 -m deepsearch_research_agent.cli test
+node --test tests/test_frontend_engine.mjs
 ```
 
 ---
 
 ## Support
 
-DeepSearch Research Agent is 100% free and open-access software with zero paywalls or feature gates. Optional community support:
+DeepSearch Research Agent is 100% free and open-access software with zero paywalls. Optional community support:
 - [Buy Us a Coffee (Stripe)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
 - Solana Tip: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
 
 ## License
 
-MIT License. Engineered by Neal Frazier Tech ([`@1nc0gn30`](https://github.com/1nc0gn30)) & [NullAI Platform](https://nullai.tech). See [`LICENSE`](LICENSE) for details.
+MIT License. Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.

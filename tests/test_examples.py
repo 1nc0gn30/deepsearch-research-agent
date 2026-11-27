@@ -221,7 +221,7 @@ class TestExamplesRootReadme:
 
 
 class TestPublicStudioUi:
-    """Test suite for public/index.html (Google Deep Research Studio UI)"""
+    """Test suite for public/index.html (Dual-Theme WCAG DeepSearch Studio UI)"""
 
     @property
     def html_path(self) -> Path:
@@ -231,50 +231,49 @@ class TestPublicStudioUi:
         assert self.html_path.exists()
         content = self.html_path.read_text(encoding="utf-8")
 
-        # Zero external CDN script tags (100% offline ready; local /assets/ and local scripts allowed)
-        cleaned = content.lower().replace('<script src="/assets/sovereign-upgrade.js" defer></script>', "").replace('<script src="/sovereign_tutorial.js"></script>', "")
+        # Zero external CDN script tags (only local /deepsearch-engine.js and /sovereign_tutorial.js)
+        cleaned = (
+            content.lower()
+            .replace('<script src="/deepsearch-engine.js"></script>', "")
+            .replace('<script src="/sovereign_tutorial.js"></script>', "")
+        )
         assert "<script src=" not in cleaned
-        # No external Google Fonts link tag to ensure offline execution
         assert "fonts.googleapis.com" not in content
+        assert "innerhtml" not in content.lower()
 
-    def test_google_material_tokens_and_branding(self):
+    def test_dual_theme_tokens_and_branding(self):
         content = self.html_path.read_text(encoding="utf-8")
-
-        # Google Developer Color Palette
-        assert "#1a73e8" in content  # Google Blue
-        assert "#1e8e3e" in content  # Google Green
-        assert "#f9ab00" in content  # Google Yellow
-        assert "#d93025" in content  # Google Red
-        assert "#9334e6" in content  # Google Purple
-
-        # Branding
-        assert "Deep Research Studio" in content
-        assert "google-dots" in content
+        assert 'html[data-theme="light"]' in content
+        assert 'html[data-theme="dark"]' in content
+        assert "#FAF8F3" in content
+        assert "#08080B" in content
+        assert "DeepSearch Research Agent &amp; Studio" in content
+        assert "Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform" in content
 
     def test_interactive_workspaces_and_tabs(self):
         content = self.html_path.read_text(encoding="utf-8")
-
-        # 6 workspace tabs / sections
-        assert "Deep Research Studio" in content
-        assert "Autonomous Query Planner" in content
-        assert "Source &amp; Consensus Matrix" in content or "Source & Consensus Matrix" in content
-        assert "Data Points &amp; SVG Visuals" in content or "Data Points & SVG Visuals" in content
-        assert "AI Agent &amp; MCP Hub" in content or "AI Agent & MCP Hub" in content
+        assert "Dossier &amp; Sources" in content
+        assert "Citation Graph" in content
+        assert "Analytics &amp; Charts" in content
         assert "Methodology" in content
+        assert "MCP Hub (7 Tools)" in content
 
-        # Interactive controls
         assert "researchQueryInput" in content
-        assert "setDepth" in content
-        assert "loadPreset" in content
-        assert "copyMcpConfig" in content
-        assert "copyReportMarkdown" in content
-        assert "downloadJSONBundle" in content
+        assert "depthSelect" in content
+        assert "runResearchBtn" in content
+        assert "regenPlanBtn" in content
+        assert "/api/research" in content
+        assert "/api/plan" in content
+        assert "copyMdBtn" in content
+        assert "copyBibBtn" in content
+        assert "downloadJsonBtn" in content
+        assert "downloadZipBtn" in content
 
     def test_svg_visualizations(self):
         content = self.html_path.read_text(encoding="utf-8")
-        assert "<svg" in content
-        assert "<polygon" in content  # Radar chart
-        assert "<rect" in content     # Bar chart
+        assert "http://www.w3.org/2000/svg" in content
+        assert "polygon" in content
+        assert "rect" in content
 
 
 class TestGithubWorkflows:

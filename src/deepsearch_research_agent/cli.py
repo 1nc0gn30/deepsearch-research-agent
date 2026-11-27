@@ -104,7 +104,7 @@ def cmd_research(args: argparse.Namespace, c: Colors) -> int:
 
         if fmt == "json":
             out_text = json.dumps(report, indent=2, ensure_ascii=False)
-        elif fmt == "html":
+        elif fmt in ("html", "bibtex", "bib"):
             out_text = report.get("rendered", "")
         else:  # markdown
             out_text = report.get("rendered", "")
@@ -534,7 +534,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_research.add_argument(
         "--format",
-        choices=["md", "markdown", "html", "json"],
+        choices=["md", "markdown", "html", "json", "bibtex"],
         default="md",
         help="Output format (default: md)",
     )
@@ -598,9 +598,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_provenance.add_argument("--json", action="store_true", help="Output raw JSON analysis")
 
     # serve
-    p_serve = subparsers.add_parser("serve", parents=[base_subparser], help="Start Deep Research Studio Web UI (design influenced by Material 3)")
-    p_serve.add_argument("--host", default="127.0.0.1", help="Host interface (default: 127.0.0.1; use 0.0.0.0 only on trusted networks)")
-    p_serve.add_argument("--port", type=int, default=8096, help="Port number (default: 8096)")
+    p_serve = subparsers.add_parser("serve", parents=[base_subparser], help="Start DeepSearch Research Studio Web UI & Hardened REST API")
+    p_serve.add_argument("--host", default="127.0.0.1", help="Host interface (default: 127.0.0.1)")
+    p_serve.add_argument("--port", type=int, default=8122, help="Port number (default: 8122)")
     p_serve.add_argument("--open", action="store_true", help="Open browser automatically")
 
     # mcp

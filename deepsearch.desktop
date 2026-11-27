@@ -1,20 +1,17 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=DeepSearch Research Studio
-GenericName=Autonomous Multi-Source Research Workstation
-Comment=Autonomous Multi-Source Research Agent, Grounded Citation Graph & Fact Corroborator
-Exec=/usr/local/bin/deepsearch desktop
-Icon=deepsearch
+Name=DeepSearch Research Agent & Studio
+GenericName=Multi-Source Grounded Research Workstation
+Comment=Zero-dependency 5-stage Tree-of-Thought research agent with citation provenance graphs, contradiction detection, MCP server, and BibTeX exports.
+Exec=/usr/local/bin/deepsearch-research-agent desktop
+Icon=/opt/deepsearch-research-agent/public/icon.png
 Terminal=false
-Categories=Development;System;Utility;
+Categories=Development;Science;Education;Network;X-Zoth-AI;
+Keywords=deepsearch;research;citations;bibtex;mcp;zothos;nullai;
 StartupNotify=true
-Actions=CLI;Web;
+Actions=TUI;
 
-[Desktop Action CLI]
-Name=Open DeepSearch CLI
-Exec=x-terminal-emulator -e "/usr/local/bin/deepsearch --help"
-
-[Desktop Action Web]
-Name=Open Web UI (Port 8122)
-Exec=/usr/local/bin/deepsearch web
+[Desktop Action TUI]
+Name=Launch Braille Citation-DAG TUI
+Exec=konsole -- /usr/local/bin/deepsearch-research-agent-tui --once

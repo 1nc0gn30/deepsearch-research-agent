@@ -162,7 +162,7 @@ def test_web_crawler_error_handling():
         assert "HTTP 404" in res.error
 
     with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("Connection refused")):
-        res_conn = crawler.fetch("http://unreachable-host.local")
+        res_conn = crawler.fetch("http://unreachable-host.example.com")
         assert res_conn.status_code == 0
         assert res_conn.error is not None
         assert "Connection refused" in res_conn.error

@@ -1,36 +1,22 @@
 {
   "name": "deepsearch-research-agent",
-  "version": "2.5.0",
-  "description": "Autonomous Multi-Source Research Agent, Grounded Citation Graph & Fact Corroborator — Desktop Workstation",
-  "main": "electron/main.cjs",
+  "version": "2.6.0",
+  "description": "Zero-dependency multi-source deep research agent with Tree-of-Thought query planning, citation provenance graphs, contradiction detection, and dual-theme DeepSearch Studio.",
+  "main": "electron/main.js",
   "bin": {
-    "deepsearch": "./bin/deepsearch.js",
-    "deepsearch-agent": "./bin/deepsearch.js"
+    "deepsearch": "./bin/deepsearch-research-agent",
+    "deepsearch-research-agent": "./bin/deepsearch-research-agent"
   },
   "scripts": {
-    "serve": "python3 -m http.server 8122 --directory public",
-    "start": "python3 -m deepsearch_research_agent.cli serve --port 8122",
-    "electron": "electron .",
-    "app": "electron .",
-    "test:ui": "python3 scripts/verify_ui.py",
-    "test": "pytest tests/"
+    "start": "python3 server.py --host 127.0.0.1 --port 8122",
+    "serve": "python3 server.py --host 127.0.0.1 --port 8122",
+    "mcp": "PYTHONPATH=src python3 -m deepsearch_research_agent.mcp_server",
+    "test": "PYTHONPATH=src python3 -m pytest -q && node --test tests/test_frontend_engine.mjs"
   },
-  "keywords": [
-    "deepsearch",
-    "research-agent",
-    "citations",
-    "evidence-graph",
-    "fact-checking",
-    "web-crawler",
-    "contradiction-detector",
-    "zero-egress",
-    "sovereign",
-    "electron",
-    "zoth"
-  ],
-  "author": "NullAI Tech / Zoth Team",
-  "license": "MIT",
-  "devDependencies": {
-    "electron": "^34.5.8"
-  }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1nc0gn30/deepsearch-research-agent.git"
+  },
+  "author": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
+  "license": "MIT"
 }

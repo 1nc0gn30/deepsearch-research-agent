@@ -61,8 +61,13 @@ from deepsearch_research_agent.evidence_graph import (
     ProvenanceTrace,
     build_evidence_graph_from_synthesis,
 )
+from deepsearch_research_agent.url_guard import (
+    SSRFBlockedError,
+    sanitize_href,
+    validate_fetch_url,
+)
 
-__version__ = "1.0.0"
+__version__ = "2.6.0"
 
 __all__ = [
     # compat

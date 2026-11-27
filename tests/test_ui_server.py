@@ -60,9 +60,12 @@ class TestUIServer(unittest.TestCase):
             return e.code, dict(e.headers), e.read()
 
     def test_cors_preflight_options(self):
-        status, headers, _ = self._make_request("/api/research", method="OPTIONS")
+        origin = f"http://127.0.0.1:{self.port}"
+        status, headers, _ = self._make_request(
+            "/api/research", method="OPTIONS", headers={"Origin": origin}
+        )
         self.assertEqual(status, 204)
-        self.assertEqual(headers.get("Access-Control-Allow-Origin"), "http://127.0.0.1")
+        self.assertEqual(headers.get("Access-Control-Allow-Origin"), origin)
         self.assertIn("POST", headers.get("Access-Control-Allow-Methods", ""))
 
     def test_get_health(self):

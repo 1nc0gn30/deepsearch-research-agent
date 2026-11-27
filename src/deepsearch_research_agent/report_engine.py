@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from deepsearch_research_agent.compat import atomic_write_text, ensure_dir, to_posix_path
 from deepsearch_research_agent.crawler import CrawlResult
 from deepsearch_research_agent.planner import ResearchPlan
+from deepsearch_research_agent.url_guard import sanitize_href
 from deepsearch_research_agent.synthesizer import (
     ConsensusEvaluationReport,
     KeyQuote,
@@ -61,9 +62,10 @@ class SVGChartGenerator:
         bar_height = max(12, min(28, int(chart_height / (num_bars * 1.5))))
         bar_gap = int(chart_height / num_bars)
 
+        safe_title = html.escape(str(title), quote=True)
         svg_elements = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="{height}" style="background: rgba(15, 23, 42, 0.6); border-radius: 8px; font-family: system-ui, sans-serif;">',
-            f'  <text x="20" y="28" fill="#f8fafc" font-size="14" font-weight="600">{title}</text>',
+            f'  <text x="20" y="28" fill="#f8fafc" font-size="14" font-weight="600">{safe_title}</text>',
             f'  <line x1="{margin_left}" y1="{margin_top}" x2="{margin_left}" y2="{height - margin_bottom}" stroke="#475569" stroke-width="1.5" />',
         ]
 
@@ -78,7 +80,8 @@ class SVGChartGenerator:
             y_pos = margin_top + (idx * bar_gap) + 4
             bar_w = int((val / max_val) * chart_width)
             color = colors[idx % len(colors)]
-            short_label = label[:20] + ("…" if len(label) > 20 else "")
+            raw_label = str(label)
+            short_label = html.escape(raw_label[:20] + ("…" if len(raw_label) > 20 else ""), quote=True)
 
             svg_elements.append(f'  <text x="{margin_left - 10}" y="{y_pos + bar_height - 3}" fill="#cbd5e1" font-size="11" text-anchor="end">{short_label}</text>')
             svg_elements.append(f'  <rect x="{margin_left}" y="{y_pos}" width="{max(2, bar_w)}" height="{bar_height}" fill="{color}" rx="4" opacity="0.9" />')
@@ -110,9 +113,10 @@ class SVGChartGenerator:
         radius = min(cx, cy) - 55
         n = len(dimensions)
 
+        safe_title = html.escape(str(title), quote=True)
         svg_elements = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="{height}" style="background: rgba(15, 23, 42, 0.6); border-radius: 8px; font-family: system-ui, sans-serif;">',
-            f'  <text x="20" y="28" fill="#f8fafc" font-size="14" font-weight="600">{title}</text>',
+            f'  <text x="20" y="28" fill="#f8fafc" font-size="14" font-weight="600">{safe_title}</text>',
         ]
 
         # Web concentric levels
@@ -148,7 +152,8 @@ class SVGChartGenerator:
                 anchor = "start"
             elif math.cos(angle) < -0.3:
                 anchor = "end"
-            svg_elements.append(f'  <text x="{lx:.1f}" y="{ly:.1f}" fill="#94a3b8" font-size="10.5" font-weight="500" text-anchor="{anchor}">{label}</text>')
+            safe_label = html.escape(str(label), quote=True)
+            svg_elements.append(f'  <text x="{lx:.1f}" y="{ly:.1f}" fill="#94a3b8" font-size="10.5" font-weight="500" text-anchor="{anchor}">{safe_label}</text>')
 
         # Shaded Data Polygon
         svg_elements.append(f'  <polygon points="{" ".join(polygon_points)}" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="2.5" />')
@@ -181,9 +186,10 @@ class SVGChartGenerator:
         r_outer = 75
         r_inner = 45
 
+        safe_title = html.escape(str(title), quote=True)
         svg_elements = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="{height}" style="background: rgba(15, 23, 42, 0.6); border-radius: 8px; font-family: system-ui, sans-serif;">',
-            f'  <text x="20" y="28" fill="#f8fafc" font-size="14" font-weight="600">{title}</text>',
+            f'  <text x="20" y="28" fill="#f8fafc" font-size="14" font-weight="600">{safe_title}</text>',
         ]
 
         current_angle = -math.pi / 2
@@ -214,7 +220,8 @@ class SVGChartGenerator:
                 f"A {r_inner} {r_inner} 0 {large_arc} 0 {x2_in:.2f} {y2_in:.2f} Z"
             )
 
-            svg_elements.append(f'  <path d="{path_d}" fill="{color}" opacity="0.9" stroke="#0f172a" stroke-width="1.5" />')
+            safe_color = html.escape(str(color), quote=True)
+            svg_elements.append(f'  <path d="{path_d}" fill="{safe_color}" opacity="0.9" stroke="#0f172a" stroke-width="1.5" />')
             current_angle = end_angle
 
         # Legend on the right
@@ -222,8 +229,10 @@ class SVGChartGenerator:
         for idx, (label, val, color) in enumerate(slices):
             ly = 85 + (idx * 28)
             pct = (val / total) * 100
-            svg_elements.append(f'  <circle cx="{legend_x}" cy="{ly}" r="6" fill="{color}" />')
-            svg_elements.append(f'  <text x="{legend_x + 15}" y="{ly + 4}" fill="#cbd5e1" font-size="11.5">{label} ({pct:.0f}%)</text>')
+            safe_color = html.escape(str(color), quote=True)
+            safe_label = html.escape(str(label), quote=True)
+            svg_elements.append(f'  <circle cx="{legend_x}" cy="{ly}" r="6" fill="{safe_color}" />')
+            svg_elements.append(f'  <text x="{legend_x + 15}" y="{ly + 4}" fill="#cbd5e1" font-size="11.5">{safe_label} ({pct:.0f}%)</text>')
 
         svg_elements.append('</svg>')
         return "\n".join(svg_elements)
@@ -474,16 +483,17 @@ class ReportGenerator:
         # Build Bibliography HTML
         bib_rows = []
         for b in synthesis.bibliography:
-            author_tag = f" &bull; <em>{html.escape(b.author)}</em>" if b.author else ""
+            author_tag = f" &bull; <em>{html.escape(str(b.author), quote=True)}</em>" if b.author else ""
+            safe_url = html.escape(sanitize_href(b.url), quote=True)
             bib_rows.append(f"""
-            <li id="ref-{b.citation_id}" class="bib-item">
-                <span class="bib-num">[{b.citation_id}]</span>
+            <li id="ref-{html.escape(str(b.citation_id), quote=True)}" class="bib-item">
+                <span class="bib-num">[{html.escape(str(b.citation_id), quote=True)}]</span>
                 <div class="bib-details">
-                    <a href="{html.escape(b.url)}" target="_blank" rel="noopener" class="bib-title">{html.escape(b.title)}</a>
+                    <a href="{safe_url}" target="_blank" rel="noopener noreferrer" class="bib-title">{html.escape(str(b.title), quote=True)}</a>
                     <div class="bib-meta">
-                        <span>Domain: <code>{html.escape(b.domain)}</code></span>
+                        <span>Domain: <code>{html.escape(str(b.domain), quote=True)}</code></span>
                         <span>Authority: <strong style="color: #38bdf8;">{b.credibility_score:.1f}/100</strong></span>
-                        <span>Accessed: {b.access_date}</span>
+                        <span>Accessed: {html.escape(str(b.access_date), quote=True)}</span>
                         {author_tag}
                     </div>
                 </div>
@@ -716,7 +726,7 @@ class ReportGenerator:
             <div class="meta-bar">
                 <span>Investigator: <strong>{html.escape(author)}</strong></span>
                 <span>Date: <strong>{date_str}</strong></span>
-                <span>Consensus Rating: <strong>{rating} ({confidence:.1f}%)</strong></span>
+                <span>Consensus Rating: <strong>{html.escape(str(rating), quote=True)} ({confidence:.1f}%)</strong></span>
                 <span>Validated Sources: <strong>{len(synthesis.bibliography)}</strong></span>
             </div>
         </header>

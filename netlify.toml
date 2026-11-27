@@ -1,5 +1,6 @@
 [build]
   publish = "public"
+  command = "echo 'Static build ready in public/'"
 
 [[headers]]
   for = "/*"
@@ -7,17 +8,8 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-
-[[headers]]
-  for = "/favicon.ico"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/icon.png"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self' http://127.0.0.1:* http://localhost:* https://zoth.nullai.tech"
 
 [[redirects]]
   from = "/*"

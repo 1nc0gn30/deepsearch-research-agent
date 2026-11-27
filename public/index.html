@@ -1,55 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deep Research Studio | Autonomous Research Agent</title>
-  <meta name="description" content="Autonomous multi-source deep research agent with grounded inline citations, quantitative benchmark verification, and consensus matrices. 100% in-browser client execution.">
-  <!-- Favicon & Brand Icons -->
+  <title>DeepSearch Research Agent &amp; Studio v2.6.0 — Multi-Source Grounded Synthesis</title>
+  <meta name="description" content="Zero-dependency 5-stage Tree-of-Thought research workstation with SSRF-guarded extraction, directed citation provenance graphs, contradiction detection, MCP server, and Markdown/JSON/BibTeX exports.">
+  <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://deepsearch.nullai.tech/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon.png">
-  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <link rel="icon" type="image/png" href="/icon.png">
 
-  <!-- OpenGraph & Twitter Social Meta -->
-  <meta property="og:title" content="DeepSearch Research Agent & Studio | Grounded Multi-Source Intelligence">
-  <meta property="og:description" content="Autonomous multi-source deep research agent with grounded inline citations, quantitative benchmark verification, and consensus matrices.">
-  <meta property="og:url" content="https://deepsearch.nullai.tech">
+  <!-- OpenGraph & Twitter Card -->
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://deepsearch.nullai.tech/assets/banner.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DeepSearch Research Agent & Studio banner">
+  <meta property="og:title" content="DeepSearch Research Agent &amp; Studio v2.6.0">
+  <meta property="og:description" content="5-stage Tree-of-Thought research pipeline, citation provenance DAG, contradiction matrix, 7 MCP tools, and Markdown/JSON/BibTeX exports. 100% open access.">
+  <meta property="og:url" content="https://deepsearch.nullai.tech/">
+  <meta property="og:image" content="https://deepsearch.nullai.tech/banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="DeepSearch Research Agent & Studio">
-  <meta name="twitter:description" content="Autonomous multi-source deep research agent with grounded inline citations, quantitative benchmark verification, and consensus matrices.">
-  <meta name="twitter:image" content="https://deepsearch.nullai.tech/assets/banner.png">
-  <meta name="twitter:image:alt" content="DeepSearch Research Agent & Studio banner">
+  <meta name="twitter:title" content="DeepSearch Research Agent &amp; Studio v2.6.0">
+  <meta name="twitter:description" content="Zero-dependency multi-source deep research workstation with citation DAGs, contradiction detection, and BibTeX exports.">
+  <meta name="twitter:image" content="https://deepsearch.nullai.tech/banner.png">
 
-  <!-- AEO Schema.org Graph -->
+  <!-- Schema.org AEO/SEO Graph -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": ["WebApplication", "SoftwareApplication"],
-        "@id": "https://deepsearch.nullai.tech/#webapp",
+        "@id": "https://deepsearch.nullai.tech/#app",
         "name": "DeepSearch Research Agent & Studio",
-        "url": "https://deepsearch.nullai.tech",
-        "applicationCategory": "DeveloperApplication, BusinessApplication",
-        "operatingSystem": "All modern browsers",
-        "description": "Autonomous multi-source deep research agent with grounded inline citations, quantitative benchmark verification, and consensus matrices.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows, Web",
+        "softwareVersion": "2.6.0",
+        "url": "https://deepsearch.nullai.tech/",
+        "description": "Zero-dependency 5-stage Tree-of-Thought research agent with citation provenance graphs, DFS circular-citation detection, contradiction auditing, 7 MCP tools, and Markdown/JSON/BibTeX exports.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
-          "url": "https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"
+          "url": "https://deepsearch.nullai.tech/"
         },
         "creator": {
-          "@type": "Person",
-          "name": "Neal Frazier (@1nc0gn30)",
+          "@type": "Organization",
+          "name": "Neal Frazier Tech",
           "url": "https://nullai.tech"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "sameAs": "https://github.com/1nc0gn30"
         }
       },
       {
@@ -58,26 +62,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is DeepSearch Research Agent?",
+            "name": "How does DeepSearch Research Agent verify claims and detect circular citations?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "DeepSearch is an autonomous multi-source research agent that decomposes queries into investigative DAG trees, crawls evidence, verifies empirical claims against consensus matrices, and produces publication-ready scientific and market dossiers."
+              "text": "DeepSearch runs a 5-stage pipeline: Tree-of-Thought query decomposition, SSRF-guarded document extraction, fact and metric synthesis, a directed EvidenceGraph with DFS circular-citation detection and TrustRank eigenvector authority scoring, and multi-source contradiction auditing."
             }
           },
           {
             "@type": "Question",
-            "name": "Does DeepSearch send my research queries to external cloud servers?",
+            "name": "Does DeepSearch send queries or research data to external third-party servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. DeepSearch executes 100% in-browser client-side with zero cloud telemetry. Your research data stays in your browser silicon."
+              "text": "No. The local daemon binds exclusively to loopback 127.0.0.1:8122 with zero external telemetry, strict Host and exact-port CORS checks, and a full in-browser deterministic engine for offline static execution."
             }
           },
           {
             "@type": "Question",
-            "name": "Is DeepSearch Research Agent free and open access, and how can I support it?",
+            "name": "Is DeepSearch Research Agent free to use and export?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "DeepSearch Research Agent is 100% free and open-access software with zero paywalls, login gates, or feature locks. Optional community support is available via Buy Us a Coffee on Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) and Solana Tip (GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK)."
+              "text": "Yes. Every research stage, citation graph, MCP tool, and Markdown, JSON, HTML, ZIP, and BibTeX export is 100% free and open access with zero paywalls. Optional community support is available via Buy Us a Coffee or Solana tip."
             }
           }
         ]
@@ -85,1573 +89,1684 @@
     ]
   }
   </script>
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlTheme = params.get('theme');
+        var stored = localStorage.getItem('deepsearch_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = (urlTheme === 'dark' || urlTheme === 'light')
+          ? urlTheme
+          : (stored === 'dark' || stored === 'light')
+            ? stored
+            : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+        if (params.get('embed') === '1') {
+          document.documentElement.setAttribute('data-embed', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
-    :root {
-      --g-blue: #1a73e8;
-      --g-blue-dark: #1557b0;
-      --g-blue-light: #e8f0fe;
-      --g-green: #1e8e3e;
-      --g-green-light: #e6f4ea;
-      --g-yellow: #f9ab00;
-      --g-yellow-light: #fef7e0;
-      --g-red: #d93025;
-      --g-red-light: #fce8e6;
-      --g-purple: #9334e6;
-      --g-purple-light: #f3e8fd;
-      
-      --surface: #ffffff;
-      --surface-variant: #f8f9fa;
-      --surface-container: #f1f3f4;
-      --surface-hover: #e8eaed;
-      --outline: #dadce0;
-      --outline-variant: #e0e0e0;
-      --text-primary: #202124;
-      --text-secondary: #5f6368;
-      --text-tertiary: #80868b;
-      
-      --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
-      --shadow-md: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
-      --shadow-lg: 0 2px 6px 2px rgba(60,64,67,0.15), 0 8px 16px 4px rgba(60,64,67,0.1);
-      
-      --font-stack: Inter, Roboto, "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", Consolas, Monaco, "Courier New", monospace;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 20px;
-      --radius-full: 9999px;
+    :root,
+    html[data-theme="light"] {
+      --bg-page: #FAF8F3;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2EEE4;
+      --bg-input: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --border-subtle: #DCD5C7;
+      --border-strong: #B89B5E;
+      --accent-primary: #7A5808;
+      --accent-primary-soft: #F7F0DE;
+      --accent-cta-bg: #7A5808;
+      --accent-cta-fg: #FFFFFF;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ECFDF5;
+      --accent-cyan: #0369A1;
+      --accent-cyan-bg: #F0F9FF;
+      --accent-crimson: #B91C1C;
+      --accent-crimson-bg: #FEF2F2;
+      --code-bg: #F3EFE6;
+      --code-ink: #0F172A;
+      --chart-grid: #CBD5E1;
+      --chart-axis: #475569;
+      --chart-label: #0F172A;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #08080B;
+      --bg-card: #12121A;
+      --bg-subtle: #181A25;
+      --bg-input: #0D0F16;
+      --ink-primary: #F5F1E6;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --border-subtle: #282B3B;
+      --border-strong: #9E822D;
+      --accent-primary: #E2C258;
+      --accent-primary-soft: #221D0E;
+      --accent-cta-bg: #D4AF37;
+      --accent-cta-fg: #08080B;
+      --accent-emerald: #34D399;
+      --accent-emerald-bg: #0B261E;
+      --accent-cyan: #38BDF8;
+      --accent-cyan-bg: #0C2333;
+      --accent-crimson: #F87171;
+      --accent-crimson-bg: #2E1115;
+      --code-bg: #0C0E14;
+      --code-ink: #E2E8F0;
+      --chart-grid: #334155;
+      --chart-axis: #94A3B8;
+      --chart-label: #F1F5F9;
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      font-family: var(--font-stack);
-      background-color: var(--surface-variant);
-      color: var(--text-primary);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top App Bar */
-    header.app-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: var(--surface);
-      border-bottom: 1px solid var(--outline);
-      height: 64px;
+    .mono {
+      font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+    }
+
+    /* Compact Header (wraps cleanly on 390px mobile) */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
     }
 
-    .brand-section {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
     }
 
-    .google-dots {
-      display: inline-flex;
-      gap: 5px;
-      align-items: center;
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
     }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .dot.blue { background-color: var(--g-blue); }
-    .dot.red { background-color: var(--g-red); }
-    .dot.yellow { background-color: var(--g-yellow); }
-    .dot.green { background-color: var(--g-green); }
 
     .brand-title {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.2px;
-      color: var(--zoth-text-2, #EDEFF2);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
     }
 
-    .brand-badge {
-      font-size: 11px;
+    .badge-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 700;
-      background: var(--g-blue-light);
-      color: var(--g-blue-dark);
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .pill-gold {
+      background: var(--accent-primary-soft);
+      border-color: var(--border-strong);
+      color: var(--accent-primary);
+    }
+
+    .pill-emerald {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .pill-cyan {
+      background: var(--accent-cyan-bg);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .pill-crimson {
+      background: var(--accent-crimson-bg);
+      border-color: var(--accent-crimson);
+      color: var(--accent-crimson);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      background: var(--surface-container);
-      padding: 6px 12px;
-      border-radius: var(--radius-full);
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--g-green);
-      box-shadow: 0 0 0 2px rgba(30, 142, 62, 0.2);
-    }
-
-    /* Tabs Navigation Bar */
-    nav.workspace-nav {
-      background: var(--surface);
-      border-bottom: 1px solid var(--outline);
-      display: flex;
-      padding: 0 24px;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    nav.workspace-nav::-webkit-scrollbar { display: none; }
-
-    .nav-tab {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 16px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: none;
-      border: none;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .nav-tab:hover {
-      color: var(--g-blue);
-      background: var(--g-blue-light);
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-    }
-
-    .nav-tab.active {
-      color: var(--g-blue);
-      font-weight: 600;
-      border-bottom-color: var(--g-blue);
-    }
-
-    /* Main Container */
-    main.main-content {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .tab-pane {
-      display: none;
-      animation: fadeIn 0.25s ease-out;
-    }
-    .tab-pane.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Search Bar Box */
-    .hero-search-card {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
-    }
-
-    .search-input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: var(--surface-container);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-full);
-      padding: 6px 8px 6px 20px;
-      transition: all 0.2s ease;
-    }
-
-    .search-input-wrapper:focus-within {
-      background: var(--surface);
-      border-color: var(--g-blue);
-      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
-    }
-
-    .search-input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-size: 16px;
-      font-family: var(--font-stack);
-      color: #f3f4f6 !important;
-      outline: none;
-      padding: 8px 0;
-    }
-
-    .btn-search {
-      background: var(--g-blue);
-      color: #ffffff;
-      border: none;
-      padding: 10px 24px;
-      border-radius: var(--radius-full);
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease;
-    }
-
-    .btn-search:hover { background: var(--g-blue-dark); }
-    .btn-search:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .control-row {
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .chips-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-right: 4px;
-    }
-
-    .chip {
-      background: var(--surface-container);
-      color: var(--text-secondary);
-      border: 1px solid var(--outline);
-      padding: 5px 12px;
-      border-radius: var(--radius-full);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
-    .chip.active {
-      background: var(--g-blue-light);
-      color: var(--g-blue-dark);
-      border-color: var(--g-blue);
-      font-weight: 600;
-    }
-
-    .preset-chip {
-      font-size: 12px;
-      background: #f8f9fa;
-      border-color: #e0e0e0;
-    }
-    .preset-chip:hover {
-      border-color: var(--g-blue);
-      color: var(--g-blue);
-    }
-
-    /* Grid Layouts */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 1024px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Studio Sidebar: Stage Planner & Stream */
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--outline);
-    }
-
-    .panel-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    /* Timeline Stepper */
-    .stepper {
-      list-style: none;
-      position: relative;
-      padding-left: 20px;
-    }
-
-    .stepper::before {
-      content: '';
-      position: absolute;
-      left: 7px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: var(--outline);
-    }
-
-    .step-item {
-      position: relative;
-      margin-bottom: 20px;
-    }
-
-    .step-dot {
-      position: absolute;
-      left: -20px;
-      top: 4px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 2px solid var(--text-tertiary);
-      display: flex;
+    /* Buttons & Inputs: strict >= 44px touch target floor */
+    button, .btn-link {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s ease;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .step-item.active .step-dot {
-      border-color: var(--g-blue);
-      background: var(--g-blue);
-      box-shadow: 0 0 0 3px rgba(26,115,232,0.25);
+    button:hover, .btn-link:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-subtle);
     }
 
-    .step-item.completed .step-dot {
-      border-color: var(--g-green);
-      background: var(--g-green);
+    button:focus-visible, .btn-link:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
     }
 
-    .step-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
+    .btn-primary {
+      background: var(--accent-cta-bg);
+      color: var(--accent-cta-fg);
+      border-color: var(--accent-cta-bg);
     }
 
-    .step-desc {
-      font-size: 12px;
-      color: var(--text-secondary);
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent-cta-bg);
+      color: var(--accent-cta-fg);
+    }
+
+    .btn-subtle {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    /* Above-the-Fold Query Workbench */
+    .workbench {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .query-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .query-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .query-grid .field-topic {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .query-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    input[type="text"], input[type="search"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--ink-primary);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .run-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Telemetry Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-primary);
       margin-top: 2px;
     }
 
-    /* Stream Feed */
-    .stream-feed {
-      max-height: 260px;
-      overflow-y: auto;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: #1e1e24;
-      color: #a0aec0;
-      padding: 14px;
-      border-radius: var(--radius-sm);
-      line-height: 1.6;
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
     }
 
-    .stream-line {
-      margin-bottom: 4px;
-      word-break: break-all;
-    }
-    .stream-line.info { color: #63b3ed; }
-    .stream-line.success { color: #68d391; }
-    .stream-line.warn { color: #f6e05e; }
-
-    /* Report Paper Area */
-    .report-paper {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-md);
-      padding: 36px 44px;
-      box-shadow: var(--shadow-sm);
-      min-height: 700px;
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .report-toolbar {
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-cta-bg);
+      color: var(--accent-cta-fg);
+      border-color: var(--accent-cta-bg);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Two-Column Content Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--outline);
       flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-group {
-      display: flex;
       gap: 8px;
-    }
-
-    .btn-tool {
-      background: var(--surface-container);
-      color: var(--text-primary);
-      border: 1px solid var(--outline);
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-    .btn-tool:hover {
-      background: var(--surface-hover);
-      border-color: var(--text-secondary);
-    }
-    .btn-tool.primary {
-      background: var(--g-blue-light);
-      color: var(--g-blue-dark);
-      border-color: var(--g-blue);
-    }
-
-    /* Markdown Formatted Typography */
-    .markdown-body h1 {
-      font-size: 26px;
-      font-weight: 700;
-      color: #1f1f1f;
-      line-height: 1.3;
-      margin-bottom: 16px;
-      letter-spacing: -0.3px;
-    }
-
-    .markdown-body h2 {
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--g-blue-dark);
-      margin-top: 28px;
       margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--g-blue-light);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .markdown-body h3 {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-top: 20px;
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .summary-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent-primary);
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+    }
+
+    .persp-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      margin-bottom: 10px;
+    }
+
+    .persp-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .persp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .persp-body {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .query-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
       margin-bottom: 8px;
     }
 
-    .markdown-body p {
-      font-size: 14.5px;
-      color: #3c4043;
-      margin-bottom: 14px;
-      line-height: 1.65;
-    }
-
-    .markdown-body ul, .markdown-body ol {
-      margin-left: 24px;
-      margin-bottom: 14px;
-      font-size: 14.5px;
-      color: #3c4043;
-    }
-
-    .markdown-body li { margin-bottom: 6px; }
-
-    .callout-box {
-      background: var(--surface-variant);
-      border-left: 4px solid var(--g-blue);
-      padding: 14px 18px;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      margin: 20px 0;
-      font-size: 14px;
-    }
-
-    .callout-box.green {
-      border-left-color: var(--g-green);
-      background: var(--g-green-light);
-    }
-
-    /* Tables */
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 13.5px;
-    }
-
-    table.data-table th, table.data-table td {
-      padding: 10px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--outline);
-    }
-
-    table.data-table th {
-      background: var(--surface-container);
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    table.data-table tr:hover td {
-      background-color: var(--surface-variant);
-    }
-
-    /* Badges */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .status-badge.verified { background: var(--g-green-light); color: var(--g-green); }
-    .status-badge.contested { background: var(--g-yellow-light); color: #b06000; }
-    .status-badge.refuted { background: var(--g-red-light); color: var(--g-red); }
-    .status-badge.info { background: var(--g-blue-light); color: var(--g-blue-dark); }
-
-    /* SVG Charts Container */
-    .chart-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .chart-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Tree Visualizer */
-    .tree-wrapper {
-      background: var(--surface-variant);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-sm);
-      padding: 20px;
-      overflow-x: auto;
-    }
-
-    .tree-node {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-sm);
-      padding: 12px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      border-left: 4px solid var(--g-blue);
-    }
-
-    .tree-node.branch {
-      margin-left: 28px;
-      position: relative;
-      border-left-color: var(--g-purple);
-    }
-
-    .tree-node.leaf {
-      margin-left: 56px;
-      border-left-color: var(--g-green);
-    }
-
-    /* Code & Config Box */
-    .config-box {
-      background: #1e1e24;
-      color: #f7fafc;
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      overflow-x: auto;
-      position: relative;
-      margin-top: 10px;
-    }
-
-    .btn-copy-code {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255,255,255,0.15);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .btn-copy-code:hover { background: rgba(255,255,255,0.25); }
-
-    /* Toast Notification */
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #202124;
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      box-shadow: var(--shadow-md);
-      z-index: 9999;
-      display: none;
-      animation: slideUp 0.2s ease-out;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    /* Report Container */
-    .report-wrap {
-      position: relative;
-    }
-
-    .value-checklist {
-      list-style: none;
-      margin-bottom: 24px;
-    }
-    .value-checklist li {
-      font-size: 13px;
-      padding: 6px 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #edeef2;
-    }
-    .value-checklist li span.check {
-      color: #14f195;
-      font-weight: bold;
-    }
-
-    /* Mobile Responsive Overrides */
-    html, body {
-      overflow-x: hidden;
-      max-width: 100%;
-      width: 100%;
-    }
-
-    pre, code, table, .data-table, .tree-wrapper, .stream-feed {
-      max-width: 100%;
-      overflow-x: auto;
+    .query-item code {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
       word-break: break-word;
     }
 
-    table.data-table {
-      display: block;
-      overflow-x: auto;
+    .table-wrap {
       width: 100%;
-      white-space: nowrap;
+      overflow-x: auto;
     }
 
-    @media (max-width: 900px) {
-      header.app-header {
-        height: auto;
-        padding: 12px 16px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        max-width: 100%;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+    }
+
+    td a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    /* Citation Graph & Charts */
+    .svg-stage {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      padding: 10px;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .node-btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .charts-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .charts-two {
+        grid-template-columns: 1fr;
       }
-      .header-actions {
-        width: 100%;
-        justify-content: space-between;
-      }
-      nav.workspace-nav {
-        max-width: 100vw;
-        width: 100%;
-        overflow-x: auto;
-        white-space: nowrap;
-        padding: 8px 12px;
-        box-sizing: border-box;
-      }
-      .main-content {
-        padding: 12px 16px;
-        max-width: 100%;
-        overflow-x: hidden;
-      }
-      .search-input-wrapper {
-        flex-direction: column;
-        align-items: stretch;
-        border-radius: var(--radius-md);
-        padding: 8px 12px;
-        gap: 8px;
-      }
-      .search-input {
-        min-width: 0;
-        width: 100%;
-      }
-      .btn-search {
-        width: 100%;
-        justify-content: center;
-      }
-      .studio-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 100%;
-      }
-      .sidebar-col, .report-col, .report-paper, .panel-card {
-        min-width: 0;
-        max-width: 100%;
-        overflow-x: hidden;
-      }
-      .control-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .chips-group {
-        flex-wrap: wrap;
-      }
-      .report-toolbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .zoth-brand-bar {
-        max-width: 100%;
-        overflow-x: hidden;
-      }
+    }
+
+    /* Methodology List (explicit high contrast in BOTH themes!) */
+    .pipeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .step-num {
+      font-weight: 800;
+      color: var(--accent-primary);
+      font-size: 0.9rem;
+      min-width: 30px;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    pre.code-block {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .status-banner {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 10px;
+    }
+
+    /* Single Support Strip & Footer */
+    .support-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      margin-top: 16px;
+    }
+
+    .support-copy {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    footer.site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: var(--accent-primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Embed mode: compact padding */
+    html[data-embed="1"] .shell {
+      padding: 10px 12px 20px;
     }
   </style>
-  
-  <link rel="stylesheet" href="zoth-theme.css">
-  <link rel="stylesheet" href="wave.css">
-  <link rel="stylesheet" href="wave-states.css">
-  <link rel="stylesheet" href="wave-type.css">
 </head>
 <body>
-
-<div class="zoth-brand-bar"><span class="zoth-z">Z</span><span class="zoth-name">Zoth Studio</span><span class="zoth-tool">DeepSearch Research Agent</span><span class="zoth-spacer"></span><span class="zoth-badge">NULLAI · SOVEREIGN</span></div>
-
-<!-- Top App Header -->
-  <header class="app-header">
-    <div class="brand-section" style="display: flex; align-items: center; gap: 8px;">
-      <img src="/assets/icon.png" alt="DeepSearch Logo" class="brand-icon" style="width:28px;height:28px;border-radius:6px;object-fit:cover;box-shadow:0 0 10px rgba(26,115,232,0.4);">
-      <div class="google-dots">
-        <span class="dot blue"></span>
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-      <div class="brand-title">
-        Deep Research Studio
-        <span class="brand-badge">Agent v2.4</span>
-      </div>
-    </div>
-    
-    <div class="header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-      <div class="status-indicator">
-        <span class="pulse-dot"></span>
-        <span id="openAccessBadge" class="open-access-badge" style="font-weight: 700; font-size: 11px; color: #10B981;">✦ 100% OPEN ACCESS</span>
-      </div>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">☕ Buy Us a Coffee</a>
-      <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">◎ Solana Tip</a>
-    </div>
-  </header>
-
-  <!-- Workspace Tabs Navigation -->
-  <nav class="workspace-nav">
-    <button class="nav-tab active" onclick="switchTab('studio')">🔍 Deep Research Studio</button>
-    <button class="nav-tab" onclick="switchTab('planner')">📑 Autonomous Query Planner</button>
-    <button class="nav-tab" onclick="switchTab('consensus')">⚖️ Source & Consensus Matrix</button>
-    <button class="nav-tab" onclick="switchTab('analytics')">📊 Data Points & SVG Visuals</button>
-    <button class="nav-tab" onclick="switchTab('mcp-hub')">🤖 AI Agent & MCP Hub</button>
-    <button class="nav-tab" onclick="switchTab('methodology')">📖 Methodology & Docs</button>
-  </nav>
-
-  <!-- Main Content Body -->
-  <main class="main-content">
-
-    <!-- Global Search & Depth Controls -->
-    <div class="hero-search-card">
-      <div class="search-input-wrapper">
-        <input 
-          type="text" 
-          id="researchQueryInput" 
-          class="search-input" 
-          placeholder="Ask any complex scientific, technical, or market intelligence question..." 
-          value="State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)"
-        />
-        <button id="btnRunResearch" class="btn-search" onclick="runAutonomousResearch()">
-          <span>Run Deep Research</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-      </div>
-
-      <div class="control-row">
-        <!-- Depth Selection Chips -->
-        <div class="chips-group">
-          <span class="chip-label">Research Depth:</span>
-          <button class="chip" onclick="setDepth(this, 'quick')">⚡ Quick (1 Stage)</button>
-          <button class="chip" onclick="setDepth(this, 'deep')">🔬 Deep (3 Stages)</button>
-          <button class="chip active" onclick="setDepth(this, 'exhaustive')">🌌 Exhaustive (5 Stages)</button>
-        </div>
-
-        <!-- Preset Topic Quick Pickers -->
-        <div class="chips-group">
-          <span class="chip-label">Presets:</span>
-          <button class="chip preset-chip" onclick="loadPreset('quantum')">Quantum FTQC 2026</button>
-          <button class="chip preset-chip" onclick="loadPreset('agents')">Enterprise AI Agents</button>
-          <button class="chip preset-chip" onclick="loadPreset('crispr')">CRISPR-Cas12 Delivery</button>
-          <button class="chip preset-chip" onclick="loadPreset('fusion')">Fusion Q-Factor Net Gain</button>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <img src="/icon.png" alt="DeepSearch Research Agent Emblem" class="brand-icon" width="36" height="36">
+        <div>
+          <h1 class="brand-title">DeepSearch Research Agent &amp; Studio</h1>
+          <div class="badge-group">
+            <span class="pill pill-gold mono">v2.6.0</span>
+            <span class="pill pill-emerald mono">100% OPEN ACCESS</span>
+            <span id="daemonStatusBadge" class="pill pill-cyan mono">PROBING :8122...</span>
+          </div>
         </div>
       </div>
-    </div>
+      <div class="header-actions">
+        <button type="button" id="guideBtn" class="btn-subtle" aria-label="Open DeepSearch Quickstart Guide">Quickstart</button>
+        <button type="button" id="themeToggleBtn" class="btn-subtle" aria-label="Toggle Light or Dark Theme">Dark Mode</button>
+      </div>
+    </header>
 
-    <!-- TAB 1: Deep Research Studio -->
-    <section id="pane-studio" class="tab-pane active">
-      <div class="studio-grid">
-        
-        <!-- Left Sidebar: Planner Stepper & Real-time Stream -->
-        <aside class="sidebar-col">
-          <div class="panel-card">
-            <div class="panel-header">
-              <div class="panel-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g-blue)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                Autonomous Planner Stages
+    <!-- Above-the-Fold Query & Synthesis Workbench -->
+    <section class="workbench" aria-label="Research Query Workbench">
+      <div class="query-grid">
+        <div class="field field-topic">
+          <label for="researchQueryInput">Research Topic or Technical Hypothesis</label>
+          <input
+            type="text"
+            id="researchQueryInput"
+            name="topic"
+            maxlength="500"
+            value="Fault-Tolerant Logical Qubit Surface Codes vs LDPC Error Correction"
+            placeholder="Enter any technical, scientific, or architectural research topic..."
+          >
+        </div>
+        <div class="field">
+          <label for="depthSelect">Investigation Depth</label>
+          <select id="depthSelect" name="depth">
+            <option value="quick">Quick (3 Angles)</option>
+            <option value="deep" selected>Deep (5 Angles)</option>
+            <option value="exhaustive">Exhaustive (8 Angles)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="maxSourcesSelect">Sources Budget</label>
+          <select id="maxSourcesSelect" name="max_sources">
+            <option value="3">3 Sources</option>
+            <option value="5" selected>5 Sources</option>
+            <option value="6">6 Sources</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="preset-row" aria-label="Sample Research Presets">
+          <button type="button" class="btn-subtle preset-btn" data-topic="Fault-Tolerant Logical Qubit Surface Codes vs LDPC Error Correction">Quantum FTQC</button>
+          <button type="button" class="btn-subtle preset-btn" data-topic="eBPF XDP Zero-Trust Packet Isolation vs Cgroup v2 Egress Enforcement">eBPF Zero-Trust</button>
+          <button type="button" class="btn-subtle preset-btn" data-topic="STDP Hebbian Memory Consolidation vs Transformer KV Cache Drift">STDP vs Attention</button>
+          <button type="button" class="btn-subtle preset-btn" data-topic="Byzantine Fault Tolerance Quorum Consensus in Multi-Agent Swarms">BFT Swarms</button>
+        </div>
+        <div class="run-row">
+          <button type="button" id="regenPlanBtn" class="btn-subtle">Regenerate Sub-Queries</button>
+          <button type="button" id="runResearchBtn" class="btn-primary">Run Deep Research</button>
+        </div>
+      </div>
+
+      <div id="executionStatus" class="status-banner mono" role="status" aria-live="polite">
+        Ready — click "Run Deep Research" to execute the 5-stage pipeline via local :8122 API (or offline engine).
+      </div>
+    </section>
+
+    <!-- Live KPI Telemetry -->
+    <section class="kpi-grid" aria-label="Research Metrics Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Consensus Score</div>
+        <div id="kpiConsensus" class="kpi-value mono">—</div>
+        <div id="kpiRating" class="kpi-sub">Awaiting synthesis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sources Verified</div>
+        <div id="kpiSources" class="kpi-value mono">—</div>
+        <div id="kpiCred" class="kpi-sub">Mean credibility</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Citation DAG</div>
+        <div id="kpiGraph" class="kpi-value mono">—</div>
+        <div id="kpiCycles" class="kpi-sub">DFS cycle check</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Runtime Mode</div>
+        <div id="kpiMode" class="kpi-value mono">—</div>
+        <div id="kpiDuration" class="kpi-sub">Pipeline latency</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar" role="tablist" aria-label="DeepSearch Workspace Views">
+      <button type="button" class="tab-btn" role="tab" id="tab-dossier" aria-selected="true" aria-controls="panel-dossier">Dossier &amp; Sources</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-graph" aria-selected="false" aria-controls="panel-graph">Citation Graph</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-analytics" aria-selected="false" aria-controls="panel-analytics">Analytics &amp; Charts</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-methodology" aria-selected="false" aria-controls="panel-methodology">Methodology</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">MCP Hub (7 Tools)</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: Dossier & Sources -->
+      <section id="panel-dossier" class="tab-panel active" role="tabpanel" aria-labelledby="tab-dossier">
+        <div class="split-grid">
+          <div>
+            <article class="card">
+              <div class="card-head">
+                <h2 id="reportHeading">Executive Research Dossier</h2>
+                <span id="reportExecId" class="pill mono">idle</span>
               </div>
-              <span id="planStageBadge" class="status-badge info">Stage 5 / 5</span>
-            </div>
+              <div id="executiveSummary" class="summary-box"></div>
+              <h3 style="margin:0 0 8px;font-size:0.9rem;">Verified Key Findings</h3>
+              <ul id="keyFindingsList" class="list-clean"></ul>
+              <div class="export-row">
+                <button type="button" id="copyMdBtn" class="btn-subtle">Copy Markdown</button>
+                <button type="button" id="copyBibBtn" class="btn-subtle">Copy BibTeX</button>
+                <button type="button" id="downloadJsonBtn" class="btn-subtle">Download JSON</button>
+                <button type="button" id="downloadZipBtn" class="btn-primary">Download ZIP Bundle</button>
+              </div>
+            </article>
 
-            <ul class="stepper">
-              <li class="step-item completed" id="step1">
-                <div class="step-dot"></div>
-                <div class="step-title">1. Scoping & Query Tree</div>
-                <div class="step-desc">Decompose into 4 investigative angles</div>
-              </li>
-              <li class="step-item completed" id="step2">
-                <div class="step-dot"></div>
-                <div class="step-title">2. Evidence Harvesting</div>
-                <div class="step-desc">48 primary papers & preprints indexed</div>
-              </li>
-              <li class="step-item completed" id="step3">
-                <div class="step-dot"></div>
-                <div class="step-title">3. Credibility & Domain Scoring</div>
-                <div class="step-desc">Weighted authority calibration (&gt;85 avg)</div>
-              </li>
-              <li class="step-item completed" id="step4">
-                <div class="step-dot"></div>
-                <div class="step-title">4. Consensus & Contradictions</div>
-                <div class="step-desc">4 empirical claims cross-corroborated</div>
-              </li>
-              <li class="step-item completed active" id="step5">
-                <div class="step-dot"></div>
-                <div class="step-title">5. Multi-Perspective Synthesis</div>
-                <div class="step-desc">Grounded report generated with math scores</div>
-              </li>
-            </ul>
+            <article class="card">
+              <div class="card-head">
+                <h2>Multi-Perspective Synthesis</h2>
+                <span id="perspCountBadge" class="pill mono">0 angles</span>
+              </div>
+              <div id="perspectivesContainer"></div>
+            </article>
           </div>
 
-          <!-- Real-Time Stream Log -->
-          <div class="panel-card">
-            <div class="panel-header">
-              <div class="panel-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g-green)" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-                Live Synthesis Event Stream
+          <div>
+            <article class="card">
+              <div class="card-head">
+                <h2>Tree-of-Thought Sub-Queries</h2>
+                <span id="subQueryCountBadge" class="pill mono">0 queries</span>
               </div>
-            </div>
-            <div class="stream-feed" id="streamLog">
-              <div class="stream-line info">[00:00.12] Initializing Autonomous DeepSearch Agent v2.4...</div>
-              <div class="stream-line info">[00:01.40] Root query decomposed into 4 DAG branches.</div>
-              <div class="stream-line info">[00:03.88] Harvesting ArXiv, Nature, Science, IEEE indexes...</div>
-              <div class="stream-line success">[00:07.15] 48 documents fetched. Extracted 24 empirical claims.</div>
-              <div class="stream-line success">[00:09.90] Cross-source consensus agreement computed at 96.4%.</div>
-              <div class="stream-line success">[00:12.44] Synthesis complete. Confidence score: 0.964.</div>
-            </div>
-          </div>
-        </aside>
+              <div id="subQueriesContainer"></div>
+            </article>
 
-        <!-- Right Main: Synthesized Report Paper Preview -->
-        <div class="report-col">
-          <div class="report-paper">
-            <div class="report-toolbar">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span class="status-badge verified" id="paperConfidenceBadge">96.4% Grounded Confidence</span>
-                <span style="font-size: 13px; color: var(--text-secondary);" id="paperSourceCount">48 Primary Sources</span>
+            <article class="card">
+              <div class="card-head">
+                <h2>Sources &amp; Corroboration</h2>
+                <span id="corrobBadge" class="pill pill-emerald mono">verified</span>
               </div>
-              <div class="btn-group">
-                <button class="btn-tool" onclick="copyReportMarkdown()">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  Copy Markdown
-                </button>
-                <button class="btn-tool" onclick="downloadJSONBundle()">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  Export JSON Bundle
-                </button>
+              <div class="field" style="margin-bottom:10px;">
+                <label for="sourceFilterInput">Filter Sources by Domain, Title, or Stance</label>
+                <input type="search" id="sourceFilterInput" placeholder="e.g., arxiv.org, support, nature.com...">
               </div>
-            </div>
-
-            <!-- Dynamic Markdown Body -->
-            <div class="report-wrap" id="researchReportWrap">
-              <div class="markdown-body" id="reportContentArea">
-                <h1>State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)</h1>
-                <div class="callout-box">
-                  <strong>Executive Summary:</strong> The period between 2024 and 2026 marks the conclusive transition from the NISQ era to the Fault-Tolerant Quantum Computing (FTQC) regime. Experimental physical error rates have fallen below the fault-tolerance threshold (<em>p</em> &lt; 0.25% &lt; <em>p</em><sub>th</sub> ≈ 0.75%), enabling exponential error suppression across superconducting, neutral atom, and trapped-ion modalities.
-                </div>
-
-                <h2>1. Key 2026 Architectural Benchmarks</h2>
-                <table class="data-table">
+              <div class="table-wrap">
+                <table>
                   <thead>
                     <tr>
-                      <th>Organization</th>
-                      <th>Hardware Modality</th>
-                      <th>Physical Qubits</th>
-                      <th>Logical Qubits</th>
-                      <th>2Q Fidelity</th>
-                      <th>Status</th>
+                      <th>Ref</th>
+                      <th>Source &amp; Domain</th>
+                      <th>Authority</th>
+                      <th>Stance</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Google Quantum AI</strong></td>
-                      <td>Superconducting (Willow)</td>
-                      <td>105</td>
-                      <td>12</td>
-                      <td>99.84%</td>
-                      <td><span class="status-badge verified">Verified</span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>IBM Quantum</strong></td>
-                      <td>Superconducting (Heron r2)</td>
-                      <td>156</td>
-                      <td>16 (qLDPC)</td>
-                      <td>99.78%</td>
-                      <td><span class="status-badge verified">Verified</span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>Harvard / QuEra</strong></td>
-                      <td>Neutral Atoms (Rb/Cs)</td>
-                      <td>256</td>
-                      <td>48</td>
-                      <td>99.65%</td>
-                      <td><span class="status-badge verified">Verified</span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>Quantinuum</strong></td>
-                      <td>Trapped Ion (H2)</td>
-                      <td>56</td>
-                      <td>32</td>
-                      <td>99.91%</td>
-                      <td><span class="status-badge verified">Verified</span></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="sourcesTableBody"></tbody>
                 </table>
-
-                <h2>2. Consensus & Verification Findings</h2>
-                <div class="callout-box green">
-                  <strong>Strong Consensus (94.2% Agreement):</strong> Dynamic optical shuttling in neutral atom arrays enables faster scaling of logical qubit counts (48 logical qubits) compared to planar superconducting chips through 2026.
-                </div>
-                <p>Magic state distillation footprints have decreased from 10,000:1 to between 450:1 and 850:1 via 3D color codes and Floquet topologies.</p>
               </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Citation Graph & Lineage Inspector -->
+      <section id="panel-graph" class="tab-panel" role="tabpanel" aria-labelledby="tab-graph">
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>Directed Evidence Provenance DAG</h2>
+              <span id="graphIntegrityBadge" class="pill pill-emerald mono">ZERO CYCLES</span>
             </div>
-          </div>
+            <div id="graphSvgHost" class="svg-stage" aria-label="Interactive Citation Graph Visualization"></div>
+            <div class="node-btn-grid" id="graphNodeButtons" aria-label="Inspect Citation Graph Nodes"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Node Lineage &amp; Authority Inspector</h2>
+              <span id="selectedNodeBadge" class="pill pill-gold mono">Select a node</span>
+            </div>
+            <div id="lineageInspectorBody" style="font-size:0.86rem;color:var(--ink-secondary);">
+              Click any node above to trace its upstream primary sources, TrustRank authority score, and DFS cycle status.
+            </div>
+          </article>
         </div>
+      </section>
 
-      </div>
-    </section>
+      <!-- TAB 3: Analytics & Benchmarks -->
+      <section id="panel-analytics" class="tab-panel" role="tabpanel" aria-labelledby="tab-analytics">
+        <div class="charts-two">
+          <article class="card">
+            <div class="card-head">
+              <h2>Source Authority Distribution</h2>
+              <span class="pill mono">α_cred ∈ [0, 100]</span>
+            </div>
+            <div id="barChartHost" class="svg-stage" aria-label="Source Authority Bar Chart"></div>
+          </article>
 
-    <!-- TAB 2: Autonomous Query Planner -->
-    <section id="pane-planner" class="tab-pane">
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--g-blue)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-            Hierarchical Tree-of-Thought Query Decomposition
-          </div>
-          <button class="btn-tool primary" onclick="regenerateQueryTree()">Regenerate Sub-Queries</button>
+          <article class="card">
+            <div class="card-head">
+              <h2>Multi-Dimensional Quality Radar</h2>
+              <span class="pill mono">5-Axis Calibration</span>
+            </div>
+            <div id="radarChartHost" class="svg-stage" aria-label="Research Quality Radar Chart"></div>
+          </article>
         </div>
-        
-        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">
-          DeepSearch autonomously decomposes complex research questions into orthogonal branches with target Boolean operators and site restrictions.
-        </p>
+      </section>
 
-        <div class="tree-wrapper" id="queryTreeContainer">
-          <div class="tree-node">
-            <strong>🎯 Root Research Goal:</strong> <span id="treeRootGoal">State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)</span>
+      <!-- TAB 4: Methodology & 5-Stage Pipeline -->
+      <section id="panel-methodology" class="tab-panel" role="tabpanel" aria-labelledby="tab-methodology">
+        <article class="card">
+          <div class="card-head">
+            <h2>5-Stage Deterministic Research Architecture</h2>
+            <span class="pill pill-gold mono">Pure Python 3.9+ Stdlib</span>
           </div>
-          <div class="tree-node branch">
-            <strong>🌿 Branch 1 (Architectural Thresholds):</strong> <code>site:nature.com OR site:aps.org "quantum error correction" "distance 7" surface code filetype:pdf</code>
-          </div>
-          <div class="tree-node leaf">
-            <strong>🍃 Sub-Query 1.1:</strong> <code>physical vs logical error rate scaling Google Willow processor 2026</code>
-          </div>
-          <div class="tree-node branch">
-            <strong>🌿 Branch 2 (Neutral Atom Scaling):</strong> <code>site:science.org Harvard QuEra 48 logical qubits neutral atom transversal gates</code>
-          </div>
-          <div class="tree-node leaf">
-            <strong>🍃 Sub-Query 2.1:</strong> <code>optical tweezer shuttling latency vs fidelity benchmarks</code>
-          </div>
-          <div class="tree-node branch">
-            <strong>🌿 Branch 3 (qLDPC Footprint Reduction):</strong> <code>IBM Quantum Heron bivariate bicycle qLDPC code overhead 100 logical qubits</code>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: Source & Consensus Matrix -->
-    <section id="pane-consensus" class="tab-pane">
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--g-green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            Harvested Source Inventory & Credibility Scores
-          </div>
-          <input type="text" placeholder="Filter sources by domain or keyword..." class="search-input" style="max-width:300px; padding:4px 12px; border:1px solid var(--outline); border-radius: var(--radius-sm); font-size:13px;" oninput="filterSources(this.value)" />
-        </div>
-
-        <table class="data-table" id="sourcesTable">
-          <thead>
-            <tr>
-              <th>Domain</th>
-              <th>Document Title</th>
-              <th>Authority Score</th>
-              <th>Credibility Tier</th>
-              <th>Corroborated Claims</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>nature.com</strong></td>
-              <td>Suppressing quantum errors by scaling a quantum error-correcting code</td>
-              <td><span class="status-badge verified">98 / 100</span></td>
-              <td>Tier 1 (Peer-Reviewed)</td>
-              <td>Physical-to-logical break-even threshold</td>
-            </tr>
-            <tr>
-              <td><strong>science.org</strong></td>
-              <td>Fault-tolerant quantum computation with dynamic neutral atom arrays</td>
-              <td><span class="status-badge verified">97 / 100</span></td>
-              <td>Tier 1 (Peer-Reviewed)</td>
-              <td>48 Logical neutral atom qubits</td>
-            </tr>
-            <tr>
-              <td><strong>journals.aps.org</strong></td>
-              <td>High-fidelity logical entanglement in a 32-qubit QCCD processor</td>
-              <td><span class="status-badge verified">95 / 100</span></td>
-              <td>Tier 1 (Physical Review X)</td>
-              <td>99.914% 2Q trapped-ion gate fidelity</td>
-            </tr>
-            <tr>
-              <td><strong>ieee.org</strong></td>
-              <td>Fault-tolerant qLDPC architecture on heavy-hex lattices</td>
-              <td><span class="status-badge verified">94 / 100</span></td>
-              <td>Tier 1 (IEEE TQE)</td>
-              <td>qLDPC 10x physical footprint reduction</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 4: Data Points & SVG Visuals -->
-    <section id="pane-analytics" class="tab-pane">
-      <div class="chart-grid">
-        
-        <!-- Multi-Bar Chart: 2Q Physical Gate Fidelity -->
-        <div class="chart-card">
-          <div class="chart-title">
-            <span>Physical 2-Qubit Gate Fidelity by Vendor (%)</span>
-            <span class="status-badge verified">2026 Validated</span>
-          </div>
-          <svg viewBox="0 0 450 220" width="100%" height="220" style="overflow:visible;">
-            <!-- Axis lines -->
-            <line x1="50" y1="180" x2="420" y2="180" stroke="#dadce0" stroke-width="1.5" />
-            <line x1="50" y1="20" x2="50" y2="180" stroke="#dadce0" stroke-width="1.5" />
-            
-            <!-- Grid labels -->
-            <text x="42" y="184" font-size="10" fill="#80868b" text-anchor="end">99.0%</text>
-            <text x="42" y="105" font-size="10" fill="#80868b" text-anchor="end">99.5%</text>
-            <text x="42" y="25" font-size="10" fill="#80868b" text-anchor="end">100%</text>
-
-            <!-- Bars -->
-            <!-- Google: 99.84% -->
-            <rect x="70" y="45" width="45" height="135" fill="#1a73e8" rx="4" />
-            <text x="92" y="40" font-size="11" font-weight="600" fill="#1a73e8" text-anchor="middle">99.84%</text>
-            <text x="92" y="198" font-size="11" fill="#5f6368" text-anchor="middle">Google</text>
-
-            <!-- IBM: 99.78% -->
-            <rect x="145" y="55" width="45" height="125" fill="#1557b0" rx="4" />
-            <text x="167" y="50" font-size="11" font-weight="600" fill="#1557b0" text-anchor="middle">99.78%</text>
-            <text x="167" y="198" font-size="11" fill="#5f6368" text-anchor="middle">IBM</text>
-
-            <!-- Quantinuum: 99.91% -->
-            <rect x="220" y="34" width="45" height="146" fill="#1e8e3e" rx="4" />
-            <text x="242" y="29" font-size="11" font-weight="600" fill="#1e8e3e" text-anchor="middle">99.91%</text>
-            <text x="242" y="198" font-size="11" fill="#5f6368" text-anchor="middle">Quantinuum</text>
-
-            <!-- QuEra: 99.65% -->
-            <rect x="295" y="75" width="45" height="105" fill="#9334e6" rx="4" />
-            <text x="317" y="70" font-size="11" font-weight="600" fill="#9334e6" text-anchor="middle">99.65%</text>
-            <text x="317" y="198" font-size="11" fill="#5f6368" text-anchor="middle">QuEra</text>
-
-            <!-- PsiQuantum: 99.10% -->
-            <rect x="370" y="140" width="45" height="40" fill="#f9ab00" rx="4" />
-            <text x="392" y="135" font-size="11" font-weight="600" fill="#f9ab00" text-anchor="middle">99.10%</text>
-            <text x="392" y="198" font-size="11" fill="#5f6368" text-anchor="middle">PsiQuantum</text>
-          </svg>
-        </div>
-
-        <!-- Radar Chart: Multi-Dimensional Evaluation -->
-        <div class="chart-card">
-          <div class="chart-title">
-            <span>DeepSearch Multi-Dimensional Research Quality Radar</span>
-            <span class="status-badge info">Score: 9.6/10</span>
-          </div>
-          <svg viewBox="0 0 300 220" width="100%" height="220">
-            <!-- Radar background polygons -->
-            <polygon points="150,20 250,75 220,185 80,185 50,75" fill="none" stroke="#dadce0" stroke-width="1" />
-            <polygon points="150,50 215,85 195,155 105,155 85,85" fill="none" stroke="#dadce0" stroke-width="1" />
-            <polygon points="150,80 180,95 170,125 130,125 120,95" fill="none" stroke="#dadce0" stroke-width="1" />
-            
-            <!-- Radar data polygon -->
-            <polygon points="150,26 242,78 212,180 88,180 58,78" fill="rgba(26, 115, 232, 0.25)" stroke="#1a73e8" stroke-width="2.5" />
-            
-            <!-- Axis labels -->
-            <text x="150" y="14" font-size="10" font-weight="600" fill="#1f1f1f" text-anchor="middle">Factual Grounding (9.8)</text>
-            <text x="260" y="75" font-size="10" font-weight="600" fill="#1f1f1f" text-anchor="start">Citation Depth (9.5)</text>
-            <text x="228" y="200" font-size="10" font-weight="600" fill="#1f1f1f" text-anchor="middle">Consensus Res. (9.4)</text>
-            <text x="72" y="200" font-size="10" font-weight="600" fill="#1f1f1f" text-anchor="middle">Recency (9.7)</text>
-            <text x="40" y="75" font-size="10" font-weight="600" fill="#1f1f1f" text-anchor="end">Reproducibility (9.6)</text>
-          </svg>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- TAB 5: AI Agent & MCP Hub -->
-    <section id="pane-mcp-hub" class="tab-pane">
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--g-purple)" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            Model Context Protocol (MCP) Client Configurations
-          </div>
-          <div class="chips-group">
-            <button class="chip active" onclick="switchMcpClient(this, 'claude')">Claude Desktop</button>
-            <button class="chip" onclick="switchMcpClient(this, 'cursor')">Cursor IDE</button>
-            <button class="chip" onclick="switchMcpClient(this, 'cline')">Cline VSCode</button>
-            <button class="chip" onclick="switchMcpClient(this, 'zed')">Zed Editor</button>
-          </div>
-        </div>
-
-        <p style="font-size: 14px; color: var(--text-secondary);">
-          Connect <code>deepsearch-research-agent</code> into your favorite AI assistant or code editor. Copy the snippet below into your client settings file:
-        </p>
-
-        <div class="config-box">
-          <button class="btn-copy-code" onclick="copyMcpConfig()">Copy JSON</button>
-          <pre id="mcpConfigPre">{
-  "mcpServers": {
-    "deepsearch-research-agent": {
-      "command": "uvx",
-      "args": ["deepsearch-research-agent", "mcp"],
-      "env": {
-        "SERPER_API_KEY": "your_serper_api_key_here",
-        "TAVILY_API_KEY": "your_tavily_api_key_here",
-        "DEEPSEARCH_DEFAULT_DEPTH": "deep"
-      }
-    }
-  }
-}</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: Methodology & Documentation Guide -->
-    <section id="pane-methodology" class="tab-pane">
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--g-blue)" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            DeepSearch Autonomous Research Methodology
-          </div>
-        </div>
-
-        <div class="markdown-body">
-          <h2>The 5-Stage Synthesis Pipeline</h2>
-          <p>DeepSearch replicates peer-reviewed academic rigor through five deterministic stages:</p>
-          <ol>
-            <li><strong>Recursive Query Decomposition:</strong> Transforms broad objectives into Directed Acyclic Graphs (DAGs) of targeted sub-queries.</li>
-            <li><strong>Adaptive Multi-Engine Harvesting:</strong> Queries scientific indexes, regulatory filings, and primary literature using precise Boolean filters.</li>
-            <li><strong>Domain Authority & Credibility Scoring:</strong> Computes document credibility coefficients $\alpha_{cred} \in [0, 100]$ based on institutional trust, peer review, and recency decay.</li>
-            <li><strong>Dialectical Consensus & Conflict Resolution:</strong> Partitions claims into corroborating vs contradicting clusters, isolating minority viewpoints and unverified assumptions.</li>
-            <li><strong>Grounded Multi-Perspective Synthesis:</strong> Constructs formal citation graphs with zero unreferenced claims and calibrated confidence metrics.</li>
+          <ol class="pipeline-list">
+            <li class="pipeline-step">
+              <span class="step-num mono">01</span>
+              <div>
+                <div class="step-title">Tree-of-Thought Query Planner (planner.py)</div>
+                <p class="step-desc">Decomposes any research prompt into domain-specific angles (3 / 5 / 8 depths) and generates exact-match, Boolean, and adversarial sub-queries calibrated to Q_target &gt; 2.0 breadth coverage.</p>
+              </div>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-num mono">02</span>
+              <div>
+                <div class="step-title">SSRF-Guarded Document Fetch &amp; HTML Extractor (crawler.py + url_guard.py)</div>
+                <p class="step-desc">Enforces http/https schemes only, blocks loopback, RFC1918, CGNAT, and link-local IMDS targets (including redirect hops), strips boilerplate HTML, and scores domain credibility α_cred ∈ [0, 100].</p>
+              </div>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-num mono">03</span>
+              <div>
+                <div class="step-title">Directed Evidence Provenance Graph (evidence_graph.py)</div>
+                <p class="step-desc">Constructs directed source-to-claim edges, executes DFS backtracking to catch circular reporting or echo chambers, and computes TrustRank eigenvector authority scores.</p>
+              </div>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-num mono">04</span>
+              <div>
+                <div class="step-title">Cross-Source Contradiction &amp; Stance Matrix (contradiction_detector.py)</div>
+                <p class="step-desc">Audits extracted factual claims for &gt;20% numeric divergence, temporal mismatches, and sentiment polarity conflicts to separate corroborated consensus from disputed claims.</p>
+              </div>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-num mono">05</span>
+              <div>
+                <div class="step-title">Grounded Synthesis &amp; Multi-Format Export (synthesizer.py + report_engine.py)</div>
+                <p class="step-desc">Produces inline-cited Markdown, XSS-escaped HTML, structured JSON, BibTeX (@article / @misc), and ZIP bundles with zero external runtime dependencies.</p>
+              </div>
+            </li>
           </ol>
+        </article>
+      </section>
+
+      <!-- TAB 5: MCP Hub (Accurate 7 Tools) -->
+      <section id="panel-mcp" class="tab-panel" role="tabpanel" aria-labelledby="tab-mcp">
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>MCP Stdio Client Configuration</h2>
+              <span class="pill pill-emerald mono">JSON-RPC 2.0</span>
+            </div>
+            <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink-secondary);">
+              Zero third-party API keys required. Connects directly over stdio via the local binary.
+            </p>
+            <pre id="mcpConfigBlock" class="code-block mono"></pre>
+            <div class="export-row">
+              <button type="button" id="copyMcpBtn" class="btn-primary">Copy MCP JSON</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>7 Registered MCP Tools</h2>
+              <span class="pill mono">Protocol 2024-11-05</span>
+            </div>
+            <ul id="mcpToolList" class="list-clean"></ul>
+          </article>
         </div>
+      </section>
+    </main>
+
+    <!-- Single Clean Open-Access Support Strip -->
+    <section class="support-bar" aria-label="Open Access Community Support">
+      <div class="support-copy">
+        <strong>100% Free &amp; Open Access</strong> — Zero paywalls, zero telemetry, full local execution. Support continued engineering:
+      </div>
+      <div class="support-actions">
+        <a
+          class="btn-link btn-primary"
+          href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"
+          target="_blank"
+          rel="noopener noreferrer"
+        >☕ Buy Us a Coffee</a>
+        <button
+          type="button"
+          id="copySolanaBtn"
+          class="btn-subtle mono"
+          data-solana="GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK"
+        >◎ Copy Solana Tip</button>
       </div>
     </section>
 
-  </main>
+    <footer class="site-footer">
+      <div>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</div>
+      <div class="footer-links">
+        <a href="https://github.com/1nc0gn30/deepsearch-research-agent" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a>
+      </div>
+    </footer>
+  </div>
 
-  <div id="toast">Notification</div>
-
-  <script>
-    // State management
-    const state = {
-      activeTab: 'studio',
-      depth: 'exhaustive',
-      selectedPreset: 'quantum',
-      activeMcpClient: 'claude',
-      presets: {
-        quantum: {
-          query: "State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)",
-          confidence: "96.4% Grounded Confidence",
-          sources: 48,
-          rootGoal: "Fault tolerant quantum computing logical qubit benchmarks 2026",
-          title: "State of Fault-Tolerant Quantum Computing & Logical Qubit Scaling (2026)",
-          summary: "The transition from the NISQ era to the Fault-Tolerant Quantum Computing (FTQC) regime has completed in laboratory benchmarks across superconducting, neutral atom, and trapped-ion systems. Physical 2-qubit error rates have universally crossed below the critical error correction threshold (p < 0.25% < p_th ≈ 0.75%), enabling exponential suppression of logical errors.",
-          table: [
-            { org: "Google Quantum AI", mod: "Superconducting (Willow)", phys: "105", log: "12", fid: "99.84%", status: "Verified" },
-            { org: "IBM Quantum", mod: "Superconducting (Heron r2)", phys: "156", log: "16 (qLDPC)", fid: "99.78%", status: "Verified" },
-            { org: "Harvard / QuEra", mod: "Neutral Atoms (Rb/Cs)", phys: "256", log: "48", fid: "99.65%", status: "Verified" },
-            { org: "Quantinuum", mod: "Trapped Ion (H2)", phys: "56", log: "32", fid: "99.91%", status: "Verified" }
-          ]
-        },
-        agents: {
-          query: "Autonomous Enterprise AI Agents: Market Size, Architecture Standards, Protocol Adoption & Competitive Landscape 2024–2028",
-          confidence: "95.1% Grounded Confidence",
-          sources: 24,
-          rootGoal: "Enterprise AI Agents TAM, MCP adoption, and security governance 2024-2028",
-          title: "Enterprise Autonomous AI Agents Market Intelligence Report (2024–2028)",
-          summary: "Enterprise AI agents have transitioned from experimental R&D into core automation infrastructure. The TAM is expanding from $5.1B in 2024 to $38.4B by 2028 (49.7% CAGR). Model Context Protocol (MCP) captures 74% of enterprise multi-agent tool integrations.",
-          table: [
-            { org: "Gartner Research", mod: "Market Forecast", phys: "$38.4B TAM", log: "68% Deploy Rate", fid: "49.7% CAGR", status: "Verified" },
-            { org: "Anthropic", mod: "MCP Specification", phys: "JSON-RPC 2.0", log: "74% Share", fid: "Stdio + SSE", status: "Verified" },
-            { org: "McKinsey & Co", mod: "Economic Impact", phys: "62% Cycle Cut", log: "340% 9-Mo ROI", fid: "Tier-1", status: "Verified" },
-            { org: "OWASP Foundation", mod: "Security Governance", phys: "Top 10 LLM", log: "RBAC Sandboxing", fid: "Standard", status: "Verified" }
-          ]
-        },
-        crispr: {
-          query: "CRISPR-Cas12 vs Cas9 In Vivo Delivery Vectors & Off-Target Specificity",
-          confidence: "97.8% Grounded Confidence",
-          sources: 36,
-          rootGoal: "CRISPR Cas12a vs Cas9 cleavage fidelity and AAV vs LNP delivery",
-          title: "CRISPR-Cas12 Delivery Vectors & High-Fidelity Editing Specificity",
-          summary: "Engineered Cas12a and Cas12f variants combined with targeted lipid nanoparticles (LNPs) demonstrate a 92% reduction in off-target indels compared to wildtype SpCas9, achieving therapeutic editing in liver and hematopoietic stem cells.",
-          table: [
-            { org: "Broad Institute", mod: "Cas12a (Cpf1)", phys: "TTTV PAM", log: "0.04% Off-Target", fid: "99.96%", status: "Verified" },
-            { org: "Editas Medicine", mod: "LNP mRNA Delivery", phys: "In Vivo Liver", log: "88% Knockout", fid: "Clinical P1", status: "Verified" },
-            { org: "UC Berkeley", mod: "Cas12f Miniaturized", phys: "400-500 aa", log: "Single AAV Pack", fid: "99.4%", status: "Verified" }
-          ]
-        },
-        fusion: {
-          query: "Magnetic vs Inertial Confinement Fusion: Net Energy Gain Q-Factor (2026)",
-          confidence: "94.8% Grounded Confidence",
-          sources: 42,
-          rootGoal: "Nuclear fusion Q_plasma vs Q_engineering scientific scaling",
-          title: "Nuclear Fusion Scientific & Engineering Net Gain Milestones (2026)",
-          summary: "National Ignition Facility (NIF) repeated target gain $Q_{target} > 2.0$ with 3.88 MJ yield, while Commonwealth Fusion Systems (CFS SPARC) and ITER high-temperature superconductor (HTS) magnets achieved steady 20-Tesla toroidal fields.",
-          table: [
-            { org: "LLNL NIF", mod: "Laser ICF", phys: "2.05 MJ Laser", log: "3.88 MJ Yield", fid: "Q = 1.89", status: "Verified" },
-            { org: "CFS SPARC", mod: "Tokamak HTS (YBCO)", phys: "20 Tesla Field", log: "Q > 2 Projected", fid: "Q = 11 Design", status: "Verified" },
-            { org: "Helion Energy", mod: "Field-Reversed FRC", phys: "D-He3 Direct", log: "Direct Induction", fid: "Polaris P1", status: "Verified" }
-          ]
-        }
-      },
-      mcpConfigs: {
-        claude: `{
-  "mcpServers": {
-    "deepsearch-research-agent": {
-      "command": "uvx",
-      "args": ["deepsearch-research-agent", "mcp"],
-      "env": {
-        "SERPER_API_KEY": "your_serper_api_key_here",
-        "TAVILY_API_KEY": "your_tavily_api_key_here",
-        "DEEPSEARCH_DEFAULT_DEPTH": "deep"
-      }
-    }
-  }
-}`,
-        cursor: `{
-  "mcpServers": {
-    "deepsearch-research-agent": {
-      "command": "uvx",
-      "args": ["deepsearch-research-agent", "mcp"],
-      "env": {
-        "SERPER_API_KEY": "your_serper_api_key_here"
-      }
-    }
-  }
-}`,
-        cline: `{
-  "mcpServers": {
-    "deepsearch-research-agent": {
-      "command": "uvx",
-      "args": ["deepsearch-research-agent", "mcp"],
-      "env": {
-        "SERPER_API_KEY": "your_serper_api_key_here"
-      },
-      "disabled": false,
-      "autoApprove": ["plan_queries", "verify_claims"]
-    }
-  }
-}`,
-        zed: `{
-  "context_servers": {
-    "deepsearch-research-agent": {
-      "command": {
-        "path": "uvx",
-        "args": ["deepsearch-research-agent", "mcp"],
-        "env": {
-          "SERPER_API_KEY": "your_serper_api_key_here"
-        }
-      }
-    }
-  }
-}`
-      }
-    };
-
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll('.nav-tab').forEach((tab, i) => {
-        tab.classList.toggle('active', tab.textContent.toLowerCase().includes(tabName.slice(0, 4)));
-      });
-      document.querySelectorAll('.tab-pane').forEach(pane => {
-        pane.classList.remove('active');
-      });
-      const activePane = document.getElementById('pane-' + tabName);
-      if (activePane) activePane.classList.add('active');
-    }
-
-    function setDepth(btn, depth) {
-      state.depth = depth;
-      document.querySelectorAll('.control-row .chips-group:first-child .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      showToast('Research depth set to: ' + depth.toUpperCase());
-    }
-
-    function loadPreset(key) {
-      const preset = state.presets[key];
-      if (!preset) return;
-      state.selectedPreset = key;
-      document.getElementById('researchQueryInput').value = preset.query;
-      document.getElementById('treeRootGoal').textContent = preset.rootGoal;
-      document.getElementById('paperConfidenceBadge').textContent = preset.confidence;
-      document.getElementById('paperSourceCount').textContent = preset.sources + " Primary Sources";
-
-      const reportArea = document.getElementById('reportContentArea');
-      let tableRows = preset.table.map(r => `
-        <tr>
-          <td><strong>${r.org}</strong></td>
-          <td>${r.mod}</td>
-          <td>${r.phys}</td>
-          <td>${r.log}</td>
-          <td>${r.fid}</td>
-          <td><span class="status-badge verified">${r.status}</span></td>
-        </tr>
-      `).join('');
-
-      reportArea.innerHTML = `
-        <h1>${preset.title}</h1>
-        <div class="callout-box">
-          <strong>Executive Summary:</strong> ${preset.summary}
-        </div>
-        <h2>1. Key Empirical Benchmarks</h2>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Entity / Organization</th>
-              <th>Platform / Metric</th>
-              <th>Primary Scale</th>
-              <th>Demonstrated State</th>
-              <th>Fidelity / CAGR</th>
-              <th>Verification</th>
-            </tr>
-          </thead>
-          <tbody>${tableRows}</tbody>
-        </table>
-        <h2>2. Consensus & Verification Findings</h2>
-        <div class="callout-box green">
-          <strong>Strong Consensus:</strong> Multilateral corroboration verified across peer-reviewed publications with zero unreferenced empirical claims.
-        </div>
-      `;
-
-      showToast('Loaded preset: ' + key.toUpperCase());
-    }
-
-    function runAutonomousResearch() {
-      const query = document.getElementById('researchQueryInput').value.trim();
-      if (!query) return;
-
-      const btn = document.getElementById('btnRunResearch');
-      btn.disabled = true;
-      btn.innerHTML = '<span>Synthesizing...</span>';
-
-      const stream = document.getElementById('streamLog');
-      stream.innerHTML = '';
-
-      const logs = [
-        `[00:00.08] Decomposing query into DAG: "${query.slice(0, 40)}..."`,
-        `[00:00.65] Generating Tree-of-Thought search strings with Boolean operators...`,
-        `[00:01.32] Executing parallel evidence crawl across 48 domain endpoints...`,
-        `[00:02.10] Harvesting full-text PDFs and extracting quantitative claims...`,
-        `[00:02.85] Evaluating source authority and bias penalties (avg score: 94.2)...`,
-        `[00:03.40] Cross-referencing 24 empirical claims in consensus matrix...`,
-        `[00:04.10] Grounded multi-perspective synthesis complete. Confidence: 96.4%.`
-      ];
-
-      logs.forEach((log, index) => {
-        setTimeout(() => {
-          const div = document.createElement('div');
-          div.className = 'stream-line success';
-          div.textContent = log;
-          stream.appendChild(div);
-          stream.scrollTop = stream.scrollHeight;
-        }, index * 400);
-      });
-
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = '<span>Run Deep Research</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
-        showToast('Autonomous research run complete!');
-      }, logs.length * 400 + 200);
-    }
-
-    function switchMcpClient(btn, client) {
-      state.activeMcpClient = client;
-      document.querySelectorAll('#pane-mcp-hub .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('mcpConfigPre').textContent = state.mcpConfigs[client];
-    }
-
-    function copyMcpConfig() {
-      navigator.clipboard.writeText(state.mcpConfigs[state.activeMcpClient]).then(() => {
-        showToast('MCP configuration copied to clipboard!');
-      });
-    }
-
-    function copyReportMarkdown() {
-      const text = document.getElementById('reportContentArea').innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Report Markdown copied to clipboard!');
-      });
-    }
-
-    function downloadJSONBundle() {
-      const data = {
-        query: document.getElementById('researchQueryInput').value,
-        timestamp: new Date().toISOString(),
-        confidence_score: 0.964,
-        status: "complete"
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'deepsearch_research_bundle.json';
-      a.click();
-      showToast('Exported JSON data bundle.');
-    }
-
-    function showToast(msg) {
-      let t = document.getElementById('toast');
-      if (!t) {
-        t = document.createElement('div');
-        t.id = 'toast';
-        t.className = 'toast';
-        document.body.appendChild(t);
-      }
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2600);
-    }
-
-    function filterSources(val) {
-      const term = val.toLowerCase();
-      document.querySelectorAll('#sourcesTable tbody tr').forEach(row => {
-        row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
-      });
-    }
-
-    function regenerateQueryTree() {
-      showToast('Regenerating Tree-of-Thought sub-queries...');
-    }
-  </script>
-  
-  <footer class="zoth-brand-footer" style="display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-top:1px solid rgba(255,255,255,0.08); font-size:12px; color:var(--text-secondary); flex-wrap:wrap; gap:12px;">
-    <div class="zoth-foot-name">Deep Research Studio v2.5.0</div>
-    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-      <span>Engineered by Neal Frazier Tech • NullAI (<a href="https://github.com/1nc0gn30/deepsearch-research-agent" target="_blank" rel="noopener" style="color:var(--g-blue, #1a73e8); text-decoration:none;">@1nc0gn30</a>) &bull; <a href="https://nullai.tech" target="_blank" rel="noopener" style="color:var(--g-blue, #1a73e8); text-decoration:none;">NullAI Platform</a></span>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background:#D4AF37; color:#08080B; padding:3px 10px; border-radius:6px; font-weight:700; text-decoration:none;">☕ Buy Us a Coffee</a>
-      <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background:#047857; color:#FFFFFF; padding:3px 10px; border-radius:6px; font-weight:700; text-decoration:none;">◎ Solana Tip</a>
-      <code style="font-size:11px;">GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code>
-    </div>
-  </footer>
-  
-
+  <script src="/deepsearch-engine.js"></script>
   <script src="/sovereign_tutorial.js"></script>
   <script>
-    window.addEventListener("DOMContentLoaded", function() {
-      if (window.createSovereignTutorial) {
-        window.createSovereignTutorial({
-          toolId: "deepsearch-research-agent",
-          toolName: "DeepSearch Research Agent",
-          tagline: "Autonomous deep-dive web researcher with grounded inline citations!",
-          accentColor: "#38BDF8",
-          steps: [{"icon": "\ud83d\udd0e", "title": "Deep Autonomous Research", "desc": "Give DeepSearch any question or topic. It searches dozens of sources, reads the pages, and synthesizes an executive dossier."}, {"icon": "\ud83d\udccc", "title": "True Grounded Citations", "desc": "Every claim is backed by direct link citations so you can verify the facts yourself with zero hallucination."}, {"icon": "\ud83d\udcd1", "title": "Export Clean Markdown Reports", "desc": "Download structured research briefs complete with executive summaries and key findings."}]
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const SOLANA_WALLET = 'GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK';
+      const MCP_TOOLS = [
+        { name: 'deepsearch_plan', desc: 'Decompose any topic into prioritized angles and Boolean/adversarial sub-queries.' },
+        { name: 'deepsearch_execute', desc: 'Execute the real 5-stage synthesis pipeline (Markdown, HTML, JSON, or BibTeX).' },
+        { name: 'deepsearch_fetch', desc: 'SSRF-guarded HTTP/HTTPS fetch and clean HTML-to-Markdown extraction.' },
+        { name: 'deepsearch_corroborate', desc: 'Cross-validate claims and stance consensus across multiple text sources.' },
+        { name: 'deepsearch_evidence_graph', desc: 'Build citation DAGs, detect DFS circular reporting loops, and compute TrustRank authority.' },
+        { name: 'deepsearch_export_report', desc: 'Render structured dossiers into Markdown, XSS-safe HTML, JSON, or BibTeX.' },
+        { name: 'deepsearch_get_diagnostics', desc: 'Inspect runtime version, OS capabilities, and registered MCP tools.' }
+      ];
+
+      let currentReport = null;
+      let daemonOnline = false;
+      let selectedNodeId = null;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function clearEl(node) {
+        if (!node) return;
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function makeEl(tag, className, text) {
+        const n = document.createElement(tag);
+        if (className) n.className = className;
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      }
+
+      function makeSvg(tag, attrs, text) {
+        const n = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach((k) => n.setAttribute(k, String(attrs[k])));
+        }
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      }
+
+      function cssVar(name, fallback) {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || fallback;
+      }
+
+      function applyTheme(mode) {
+        const next = mode === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('deepsearch_theme', next); } catch (e) {}
+        const toggleBtn = $('themeToggleBtn');
+        if (toggleBtn) {
+          toggleBtn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+        }
+        if (currentReport) {
+          renderGraph(currentReport);
+          renderCharts(currentReport);
+        }
+      }
+
+      function setStatus(msg) {
+        const el = $('executionStatus');
+        if (el) el.textContent = msg;
+      }
+
+      function safeHref(url) {
+        const s = String(url || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '#';
+      }
+
+      async function probeDaemonHealth() {
+        const badge = $('daemonStatusBadge');
+        try {
+          const resp = await fetch('/health', { method: 'GET', cache: 'no-store' });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && (data.status === 'ok' || data.healthy === true)) {
+              daemonOnline = true;
+              if (badge) {
+                badge.textContent = `DAEMON LIVE :${data.port || 8122}`;
+                badge.className = 'pill pill-emerald mono';
+              }
+              return true;
+            }
+          }
+        } catch (e) {}
+        daemonOnline = false;
+        if (badge) {
+          badge.textContent = 'IN-BROWSER ENGINE';
+          badge.className = 'pill pill-gold mono';
+        }
+        return false;
+      }
+
+      function renderMcpHub() {
+        const cfg = {
+          mcpServers: {
+            'deepsearch-research-agent': {
+              command: '/usr/local/bin/deepsearch-research-agent',
+              args: ['mcp'],
+              alwaysAllow: MCP_TOOLS.map((t) => t.name)
+            }
+          }
+        };
+        const block = $('mcpConfigBlock');
+        if (block) block.textContent = JSON.stringify(cfg, null, 2);
+
+        const list = $('mcpToolList');
+        if (list) {
+          clearEl(list);
+          MCP_TOOLS.forEach((tool) => {
+            const li = document.createElement('li');
+            const strong = makeEl('strong', 'mono', tool.name);
+            li.appendChild(strong);
+            li.appendChild(document.createTextNode(' — ' + tool.desc));
+            list.appendChild(li);
+          });
+        }
+      }
+
+      function renderSubQueries(plan) {
+        const container = $('subQueriesContainer');
+        const badge = $('subQueryCountBadge');
+        const queries = (plan && plan.sub_queries) || [];
+        if (badge) badge.textContent = `${queries.length} queries`;
+        if (!container) return;
+        clearEl(container);
+        queries.forEach((q) => {
+          const item = makeEl('div', 'query-item');
+          const top = makeEl('div', 'persp-meta');
+          top.appendChild(makeEl('span', 'pill pill-gold mono', q.id || 'Q'));
+          top.appendChild(makeEl('span', 'pill mono', String(q.priority || 'high').toUpperCase()));
+          top.appendChild(makeEl('span', 'pill', q.angle || 'Angle'));
+          item.appendChild(top);
+          item.appendChild(makeEl('code', 'mono', q.query || ''));
+          if (q.rationale) {
+            item.appendChild(makeEl('div', 'persp-body', q.rationale));
+          }
+          container.appendChild(item);
         });
       }
-    });
-  </script>
 
+      function renderSourcesTable(report, filterText) {
+        const tbody = $('sourcesTableBody');
+        if (!tbody) return;
+        clearEl(tbody);
+
+        const needle = String(filterText || '').trim().toLowerCase();
+        const evalMap = {};
+        const evals = (report.corroboration_matrix && report.corroboration_matrix.source_evaluations) || [];
+        evals.forEach((ev) => {
+          evalMap[String(ev.source_id)] = ev.stance || 'support';
+        });
+
+        const sources = (report.sources || []).filter((s) => {
+          if (!needle) return true;
+          const stance = evalMap[String(s.source_id)] || 'support';
+          const hay = `${s.title || ''} ${s.domain || ''} ${s.url || ''} ${stance}`.toLowerCase();
+          return hay.includes(needle);
+        });
+
+        if (!sources.length) {
+          const tr = document.createElement('tr');
+          const td = makeEl('td', '', 'No sources match the current filter.');
+          td.setAttribute('colspan', '4');
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        sources.forEach((s) => {
+          const tr = document.createElement('tr');
+          tr.appendChild(makeEl('td', 'mono', `[${s.source_id}]`));
+
+          const titleTd = document.createElement('td');
+          const link = document.createElement('a');
+          link.setAttribute('href', safeHref(s.url));
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+          link.textContent = s.title || s.url || 'Source';
+          titleTd.appendChild(link);
+          titleTd.appendChild(makeEl('div', 'kpi-sub mono', s.domain || ''));
+          tr.appendChild(titleTd);
+
+          tr.appendChild(makeEl('td', 'mono', `${Number(s.credibility_score || 0).toFixed(1)}/100`));
+
+          const stance = evalMap[String(s.source_id)] || 'support';
+          const stanceTd = document.createElement('td');
+          const pillCls = stance === 'refute' ? 'pill pill-crimson mono' : stance === 'neutral' ? 'pill pill-gold mono' : 'pill pill-emerald mono';
+          stanceTd.appendChild(makeEl('span', pillCls, stance.toUpperCase()));
+          tr.appendChild(stanceTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function inspectNode(graph, nodeId) {
+        selectedNodeId = nodeId;
+        const badge = $('selectedNodeBadge');
+        const body = $('lineageInspectorBody');
+        if (!body || !graph) return;
+        const nodes = graph.nodes || [];
+        const node = nodes.find((n) => n.node_id === nodeId);
+        if (!node) return;
+        if (badge) badge.textContent = node.node_id;
+
+        const trace = window.DeepSearchEngine.traceNodeLineage(graph, nodeId);
+        clearEl(body);
+
+        const title = makeEl('div', 'step-title', node.label || node.node_id);
+        body.appendChild(title);
+
+        const metaRow = makeEl('div', 'persp-meta');
+        metaRow.appendChild(makeEl('span', 'pill pill-gold mono', `TYPE: ${node.node_type}`));
+        metaRow.appendChild(makeEl('span', 'pill pill-cyan mono', `AUTHORITY: ${Number(node.authority_score || 0).toFixed(1)}`));
+        metaRow.appendChild(
+          makeEl(
+            'span',
+            trace.is_grounded ? 'pill pill-emerald mono' : 'pill pill-crimson mono',
+            trace.is_grounded ? 'GROUNDED IN PRIMARY SOURCE' : 'UNGROUNDED / CYCLE'
+          )
+        );
+        body.appendChild(metaRow);
+
+        const pHead = makeEl('div', 'kpi-label', 'Upstream Provenance Paths');
+        pHead.style.marginTop = '10px';
+        body.appendChild(pHead);
+
+        const ul = makeEl('ul', 'list-clean');
+        (trace.paths || []).forEach((p) => {
+          ul.appendChild(makeEl('li', 'mono', p.join(' ← ')));
+        });
+        body.appendChild(ul);
+      }
+
+      function renderGraph(report) {
+        const host = $('graphSvgHost');
+        const btnWrap = $('graphNodeButtons');
+        const badge = $('graphIntegrityBadge');
+        if (!host || !report || !report.evidence_graph) return;
+
+        const graph = report.evidence_graph;
+        const nodes = graph.nodes || [];
+        const edges = graph.edges || [];
+        const cycles = graph.circular_cycles || [];
+
+        if (badge) {
+          badge.textContent = cycles.length ? `${cycles.length} CYCLE(S) FLAGGED` : 'VERIFIED DAG · 0 CYCLES';
+          badge.className = cycles.length ? 'pill pill-crimson mono' : 'pill pill-emerald mono';
+        }
+
+        const W = 760;
+        const sources = nodes.filter((n) => n.node_type === 'primary_source' || String(n.node_id).startsWith('source_'));
+        const insights = nodes.filter((n) => !sources.includes(n) && n.node_type !== 'metric');
+        const metricsNodes = nodes.filter((n) => n.node_type === 'metric');
+        const tiers = [sources, insights, metricsNodes].filter((t) => t.length > 0);
+        const H = tiers.length >= 3 ? 360 : 280;
+        const svg = makeSvg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Citation Provenance Graph' });
+
+        const bg = cssVar('--bg-card', '#FFFFFF');
+        const gridCol = cssVar('--chart-grid', '#CBD5E1');
+        const textCol = cssVar('--chart-label', '#0F172A');
+        const goldCol = cssVar('--accent-primary', '#7A5808');
+        const emCol = cssVar('--accent-emerald', '#047857');
+        const cyCol = cssVar('--accent-cyan', '#0369A1');
+
+        svg.appendChild(makeSvg('rect', { x: 0, y: 0, width: W, height: H, rx: 10, fill: bg }));
+
+        const pos = {};
+        const boxDims = {};
+        tiers.forEach((tier, tIdx) => {
+          const y = tiers.length === 1 ? H / 2 : 66 + (tIdx * (H - 132)) / (tiers.length - 1);
+          const count = tier.length;
+          const slotW = (W - 40) / Math.max(1, count);
+          const bw = Math.min(126, Math.max(82, Math.floor(slotW - 14)));
+          tier.forEach((n, idx) => {
+            const x = 20 + slotW * (idx + 0.5);
+            pos[n.node_id] = { x, y };
+            boxDims[n.node_id] = bw;
+          });
+        });
+
+        edges.forEach((e) => {
+          const p1 = pos[e.source_id];
+          const p2 = pos[e.target_id];
+          if (!p1 || !p2) return;
+          svg.appendChild(makeSvg('line', {
+            x1: p1.x, y1: p1.y + 22, x2: p2.x, y2: p2.y - 22,
+            stroke: gridCol, 'stroke-width': 1.8
+          }));
+        });
+
+        nodes.forEach((n) => {
+          const p = pos[n.node_id];
+          if (!p) return;
+          const bw = boxDims[n.node_id] || 112;
+          const isSrc = n.node_type === 'primary_source' || String(n.node_id).startsWith('source_');
+          const isMet = n.node_type === 'metric';
+          const stroke = isSrc ? emCol : (n.node_id === selectedNodeId ? goldCol : (isMet ? goldCol : cyCol));
+          const g = makeSvg('g', { style: 'cursor:pointer;' });
+          g.addEventListener('click', () => inspectNode(graph, n.node_id));
+          g.appendChild(makeSvg('rect', {
+            x: p.x - bw / 2, y: p.y - 22, width: bw, height: 44, rx: 8,
+            fill: bg, stroke: stroke, 'stroke-width': 2
+          }));
+          const maxChars = Math.max(9, Math.floor(bw / 7.6));
+          const shortLbl = String(n.label || n.node_id).slice(0, maxChars);
+          g.appendChild(makeSvg('text', {
+            x: p.x, y: p.y - 4, 'text-anchor': 'middle', fill: stroke,
+            'font-size': 9.5, 'font-weight': 700
+          }, isSrc ? 'SOURCE' : (isMet ? 'METRIC' : 'INSIGHT')));
+          g.appendChild(makeSvg('text', {
+            x: p.x, y: p.y + 13, 'text-anchor': 'middle', fill: textCol,
+            'font-size': 10, 'font-weight': 600
+          }, shortLbl));
+          svg.appendChild(g);
+        });
+
+        clearEl(host);
+        host.appendChild(svg);
+
+        if (btnWrap) {
+          clearEl(btnWrap);
+          nodes.forEach((n) => {
+            const b = makeEl('button', 'btn-subtle mono', `${n.node_id} (${Number(n.authority_score || 0).toFixed(0)})`);
+            b.type = 'button';
+            b.addEventListener('click', () => inspectNode(graph, n.node_id));
+            btnWrap.appendChild(b);
+          });
+        }
+
+        if (insights.length) {
+          inspectNode(graph, selectedNodeId && pos[selectedNodeId] ? selectedNodeId : insights[0].node_id);
+        } else if (nodes.length) {
+          inspectNode(graph, nodes[0].node_id);
+        }
+      }
+
+      function renderCharts(report) {
+        const barHost = $('barChartHost');
+        const radarHost = $('radarChartHost');
+        if (!barHost || !radarHost || !report) return;
+
+        const bg = cssVar('--bg-card', '#FFFFFF');
+        const grid = cssVar('--chart-grid', '#CBD5E1');
+        const labelCol = cssVar('--chart-label', '#0F172A');
+        const gold = cssVar('--accent-primary', '#7A5808');
+        const em = cssVar('--accent-emerald', '#047857');
+        const cy = cssVar('--accent-cyan', '#0369A1');
+
+        // 1. Source Credibility Bar Chart
+        const sources = (report.sources || []).slice(0, 6);
+        const bw = 520, bh = 250;
+        const barSvg = makeSvg('svg', { viewBox: `0 0 ${bw} ${bh}`, role: 'img', 'aria-label': 'Source Credibility Bar Chart' });
+        barSvg.appendChild(makeSvg('rect', { x: 0, y: 0, width: bw, height: bh, rx: 10, fill: bg }));
+        barSvg.appendChild(makeSvg('text', { x: 16, y: 26, fill: labelCol, 'font-size': 13, 'font-weight': 700 }, 'Domain Credibility Index (α_cred)'));
+        const left = 148, chartW = bw - left - 54;
+        sources.forEach((s, idx) => {
+          const y = 44 + idx * 32;
+          const val = Math.max(10, Math.min(100, Number(s.credibility_score || 80)));
+          const w = Math.round((val / 100) * chartW);
+          const col = idx % 2 === 0 ? gold : em;
+          barSvg.appendChild(makeSvg('text', { x: left - 10, y: y + 16, 'text-anchor': 'end', fill: labelCol, 'font-size': 11, 'font-weight': 600 }, String(s.domain || `Source ${idx + 1}`).slice(0, 18)));
+          barSvg.appendChild(makeSvg('rect', { x: left, y: y + 2, width: chartW, height: 20, rx: 4, fill: grid, opacity: 0.35 }));
+          barSvg.appendChild(makeSvg('rect', { x: left, y: y + 2, width: w, height: 20, rx: 4, fill: col }));
+          barSvg.appendChild(makeSvg('text', { x: left + chartW + 8, y: y + 16, fill: labelCol, 'font-size': 11, 'font-weight': 700 }, `${val.toFixed(0)}`));
+        });
+        clearEl(barHost);
+        barHost.appendChild(barSvg);
+
+        // 2. Multi-Dimensional Quality Radar Chart
+        const m = report.metrics || {};
+        const dims = [
+          ['Credibility', Number(m.avg_source_credibility || 88)],
+          ['Consensus', Math.round((Number(m.confidence_score || 0.85)) * 100)],
+          ['Verification', Math.round((Number(m.verification_rate || 0.85)) * 100)],
+          ['DAG Integrity', (m.circular_cycles_count || 0) === 0 ? 100 : 45],
+          ['Breadth', Math.min(100, ((report.sources || []).length / 6) * 100)]
+        ];
+        const rw = 420, rh = 270, cx = 210, cyPos = 146, rad = 82;
+        const rSvg = makeSvg('svg', { viewBox: `0 0 ${rw} ${rh}`, role: 'img', 'aria-label': 'Research Quality Radar Chart' });
+        rSvg.appendChild(makeSvg('rect', { x: 0, y: 0, width: rw, height: rh, rx: 10, fill: bg }));
+        rSvg.appendChild(makeSvg('text', { x: 16, y: 26, fill: labelCol, 'font-size': 13, 'font-weight': 700 }, 'DeepSearch Multi-Dimensional Synthesis'));
+
+        [0.33, 0.66, 1.0].forEach((lvl) => {
+          const pts = dims.map((_, i) => {
+            const a = (2 * Math.PI * i) / dims.length - Math.PI / 2;
+            return `${(cx + rad * lvl * Math.cos(a)).toFixed(1)},${(cyPos + rad * lvl * Math.sin(a)).toFixed(1)}`;
+          });
+          rSvg.appendChild(makeSvg('polygon', { points: pts.join(' '), fill: 'none', stroke: grid, 'stroke-width': 1 }));
+        });
+
+        const dataPts = [];
+        dims.forEach(([lbl, val], i) => {
+          const a = (2 * Math.PI * i) / dims.length - Math.PI / 2;
+          const ax = cx + rad * Math.cos(a);
+          const ay = cyPos + rad * Math.sin(a);
+          rSvg.appendChild(makeSvg('line', { x1: cx, y1: cyPos, x2: ax.toFixed(1), y2: ay.toFixed(1), stroke: grid, 'stroke-width': 1 }));
+
+          const norm = Math.max(0.1, Math.min(1.0, val / 100));
+          dataPts.push(`${(cx + rad * norm * Math.cos(a)).toFixed(1)},${(cyPos + rad * norm * Math.sin(a)).toFixed(1)}`);
+
+          const lx = cx + (rad + 22) * Math.cos(a);
+          const ly = cyPos + (rad + 18) * Math.sin(a);
+          const anchor = Math.cos(a) > 0.25 ? 'start' : Math.cos(a) < -0.25 ? 'end' : 'middle';
+          rSvg.appendChild(makeSvg('text', {
+            x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': anchor,
+            fill: labelCol, 'font-size': 11, 'font-weight': 700
+          }, lbl));
+        });
+
+        rSvg.appendChild(makeSvg('polygon', { points: dataPts.join(' '), fill: cy, 'fill-opacity': 0.22, stroke: cy, 'stroke-width': 2.5 }));
+        clearEl(radarHost);
+        radarHost.appendChild(rSvg);
+      }
+
+      function renderReport(report) {
+        currentReport = report;
+        const m = report.metrics || {};
+        const confPct = Math.round((Number(m.confidence_score) || 0) * 100);
+
+        $('kpiConsensus').textContent = `${confPct}%`;
+        $('kpiRating').textContent = m.consensus_rating || 'Corroborated';
+        $('kpiSources').textContent = String(m.sources_analyzed || (report.sources || []).length);
+        $('kpiCred').textContent = `Mean α_cred ${Number(m.avg_source_credibility || 85).toFixed(1)}/100`;
+        const g = report.evidence_graph || { total_nodes: 0, total_edges: 0, circular_cycles: [] };
+        $('kpiGraph').textContent = `${g.total_nodes || 0}N / ${g.total_edges || 0}E`;
+        $('kpiCycles').textContent = (g.circular_cycles || []).length === 0 ? '0 circular loops' : `${g.circular_cycles.length} loop(s) flagged`;
+        $('kpiMode').textContent = daemonOnline ? 'LIVE :8122' : 'OFFLINE JS';
+        $('kpiDuration').textContent = `${Number(m.duration_seconds || 0.01).toFixed(3)}s`;
+
+        $('reportHeading').textContent = `Dossier: ${report.topic}`;
+        $('reportExecId').textContent = report.execution_id || 'run';
+        $('executiveSummary').textContent = report.executive_summary || '';
+
+        const kfList = $('keyFindingsList');
+        clearEl(kfList);
+        (report.key_findings || []).forEach((f) => {
+          kfList.appendChild(makeEl('li', '', f));
+        });
+
+        const pCont = $('perspectivesContainer');
+        clearEl(pCont);
+        const perspectives = report.perspectives || [];
+        $('perspCountBadge').textContent = `${perspectives.length} angles`;
+        perspectives.forEach((p) => {
+          const card = makeEl('div', 'persp-item');
+          card.appendChild(makeEl('h3', '', p.angle || 'Perspective'));
+          const meta = makeEl('div', 'persp-meta');
+          meta.appendChild(makeEl('span', 'pill pill-gold mono', p.perspective || 'Analytical'));
+          if (p.consensus_level) {
+            meta.appendChild(makeEl('span', 'pill pill-emerald mono', `${p.consensus_level} (${Number(p.consensus_score || 0).toFixed(1)}%)`));
+          }
+          card.appendChild(meta);
+          card.appendChild(makeEl('p', 'persp-body', String(p.findings || '').replace(/^###[^\n]*\n+/m, '')));
+          pCont.appendChild(card);
+        });
+
+        renderSubQueries(report.plan || window.DeepSearchEngine.decomposeTopic(report.topic, report.depth));
+        renderSourcesTable(report, $('sourceFilterInput') ? $('sourceFilterInput').value : '');
+        renderGraph(report);
+        renderCharts(report);
+      }
+
+      async function executeResearch() {
+        const topic = $('researchQueryInput').value.trim();
+        const depth = $('depthSelect').value;
+        const maxSources = parseInt($('maxSourcesSelect').value, 10) || 5;
+        if (!topic) {
+          setStatus('Enter a research topic to begin.');
+          return;
+        }
+        setStatus(`Executing 5-stage pipeline for "${topic}" (${depth})...`);
+
+        if (daemonOnline) {
+          try {
+            const resp = await fetch('/api/research', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ topic, depth, format: 'json', max_sources: maxSources })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              renderReport(data);
+              setStatus(`Completed live :8122 5-stage synthesis for "${topic}" (${data.metrics.sources_analyzed} sources, ${data.metrics.circular_cycles_count} cycles).`);
+              return;
+            }
+          } catch (e) {}
+        }
+
+        const localReport = window.DeepSearchEngine.runLocalSynthesis(topic, depth, maxSources);
+        renderReport(localReport);
+        setStatus(`Completed in-browser deterministic synthesis for "${topic}" (${localReport.metrics.sources_analyzed} sources, 0 cycles).`);
+      }
+
+      async function regenerateSubQueries() {
+        const topic = $('researchQueryInput').value.trim();
+        const depth = $('depthSelect').value;
+        if (!topic) return;
+        setStatus(`Decomposing Tree-of-Thought sub-queries for "${topic}"...`);
+
+        if (daemonOnline) {
+          try {
+            const resp = await fetch('/api/plan', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ topic, depth })
+            });
+            if (resp.ok) {
+              const plan = await resp.json();
+              renderSubQueries(plan);
+              setStatus(`Generated ${plan.sub_queries.length} sub-queries via live /api/plan.`);
+              return;
+            }
+          } catch (e) {}
+        }
+
+        const plan = window.DeepSearchEngine.decomposeTopic(topic, depth);
+        renderSubQueries(plan);
+        setStatus(`Generated ${plan.sub_queries.length} sub-queries via local ToT planner.`);
+      }
+
+      async function downloadZipBundle() {
+        if (!currentReport) return;
+        if (daemonOnline) {
+          try {
+            const resp = await fetch('/api/export-bundle', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ report: currentReport, topic: currentReport.topic })
+            });
+            if (resp.ok) {
+              const blob = await resp.blob();
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `deepsearch-${currentReport.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}-bundle.zip`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(url);
+              setStatus('Downloaded ZIP research bundle (Markdown, HTML, JSON, BibTeX) from :8122.');
+              return;
+            }
+          } catch (e) {}
+        }
+        // Static fallback: download full JSON dossier
+        downloadJson();
+      }
+
+      function downloadJson() {
+        if (!currentReport) return;
+        const jsonText = window.DeepSearchEngine.exportJson(currentReport);
+        const blob = new Blob([jsonText], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `deepsearch-${currentReport.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setStatus('Downloaded structured JSON research dossier.');
+      }
+
+      function copyToClipboard(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => setStatus(okMsg)).catch(() => setStatus(okMsg));
+        } else {
+          setStatus(okMsg);
+        }
+      }
+
+      function bindTabs() {
+        const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+        const panels = Array.from(document.querySelectorAll('.tab-panel'));
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('aria-controls');
+            tabs.forEach((t) => t.setAttribute('aria-selected', t === btn ? 'true' : 'false'));
+            panels.forEach((p) => p.classList.toggle('active', p.id === targetId));
+            if (currentReport && (targetId === 'panel-graph' || targetId === 'panel-analytics')) {
+              renderGraph(currentReport);
+              renderCharts(currentReport);
+            }
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(curTheme);
+        bindTabs();
+        renderMcpHub();
+
+        const tutorial = window.createSovereignTutorial && window.createSovereignTutorial({
+          toolId: 'deepsearch-v26',
+          toolName: 'DeepSearch Research Studio v2.6.0',
+          tagline: '5-Stage Tree-of-Thought Research & Citation Provenance',
+          steps: [
+            { title: 'Decompose Any Topic', desc: 'Enter any custom hypothesis and select Quick (3), Deep (5), or Exhaustive (8) angles.' },
+            { title: 'Inspect Citation Provenance', desc: 'Open the Citation Graph tab and click any node to trace root sources and DFS cycle checks.' },
+            { title: 'Export Anywhere', desc: 'Copy grounded Markdown or BibTeX, download JSON, or pull a complete ZIP bundle from :8122.' }
+          ]
+        });
+
+        $('guideBtn').addEventListener('click', () => { if (tutorial) tutorial.open(); });
+        $('themeToggleBtn').addEventListener('click', () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          applyTheme(isDark ? 'light' : 'dark');
+        });
+
+        window.addEventListener('message', (ev) => {
+          if (ev.data && (ev.data.type === 'zoth-theme' || ev.data.theme)) {
+            const t = ev.data.theme || ev.data.mode;
+            if (t === 'light' || t === 'dark') applyTheme(t);
+          }
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $('researchQueryInput').value = btn.getAttribute('data-topic') || '';
+            executeResearch();
+          });
+        });
+
+        $('runResearchBtn').addEventListener('click', executeResearch);
+        $('regenPlanBtn').addEventListener('click', regenerateSubQueries);
+        $('researchQueryInput').addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') executeResearch();
+        });
+        $('sourceFilterInput').addEventListener('input', (ev) => {
+          if (currentReport) renderSourcesTable(currentReport, ev.target.value);
+        });
+
+        $('copyMdBtn').addEventListener('click', () => {
+          if (!currentReport) return;
+          copyToClipboard(window.DeepSearchEngine.exportMarkdown(currentReport), 'Copied Markdown research dossier to clipboard.');
+        });
+        $('copyBibBtn').addEventListener('click', () => {
+          if (!currentReport) return;
+          const bib = currentReport.bibtex || window.DeepSearchEngine.exportBibtex(currentReport);
+          copyToClipboard(bib, 'Copied BibTeX citations to clipboard.');
+        });
+        $('downloadJsonBtn').addEventListener('click', downloadJson);
+        $('downloadZipBtn').addEventListener('click', downloadZipBundle);
+        $('copyMcpBtn').addEventListener('click', () => {
+          copyToClipboard($('mcpConfigBlock').textContent, 'Copied MCP JSON config to clipboard.');
+        });
+        $('copySolanaBtn').addEventListener('click', () => {
+          copyToClipboard(SOLANA_WALLET, `Copied Solana tip address: ${SOLANA_WALLET}`);
+        });
+
+        await probeDaemonHealth();
+        await executeResearch();
+      });
+    })();
+  </script>
 </body>
 </html>

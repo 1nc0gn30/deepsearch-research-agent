@@ -25,11 +25,18 @@ import uuid
 from html.parser import HTMLParser
 from typing import Any, Dict, List, Optional, Tuple, Union
 
+from deepsearch_research_agent.url_guard import (
+    SSRFBlockedError,
+    safe_urlopen,
+    sanitize_href,
+    validate_fetch_url,
+)
+
 logger = logging.getLogger("deepsearch_research_agent.mcp_server")
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "deepsearch-research-agent"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "2.6.0"
 
 
 # =====================================================================
@@ -290,19 +297,24 @@ def deepsearch_fetch(
     timeout: int = 10
 ) -> Dict[str, Any]:
     """
-    Fetch a web page or document and extract clean, readable text/markdown with boilerplate removed.
+    Fetch a public HTTP/HTTPS web page or document and extract clean, readable
+    text/markdown with boilerplate removed. Strictly enforces SSRF and scheme guards.
     """
     if not url or not url.strip():
         raise ValueError("Parameter 'url' cannot be empty.")
 
     url_str = url.strip()
-    if not (url_str.startswith("http://") or url_str.startswith("https://")):
+    lower = url_str.lower()
+    if "://" not in url_str and not lower.startswith(("file:", "javascript:", "data:", "ftp:", "gopher:", "mailto:")):
         url_str = "https://" + url_str
+
+    # Enforce strict http/https scheme & SSRF IP/hostname guard
+    url_str = validate_fetch_url(url_str, resolve_dns=True)
 
     req = urllib.request.Request(
         url_str,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; DeepSearchAgent/0.1.0; +https://github.com/deepsearch-agent/deepsearch-research-agent)",
+            "User-Agent": f"Mozilla/5.0 (compatible; DeepSearchAgent/{SERVER_VERSION}; +https://github.com/1nc0gn30/deepsearch-research-agent)",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.7",
             "Accept-Language": "en-US,en;q=0.9",
         },
@@ -311,10 +323,10 @@ def deepsearch_fetch(
     fetched_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
+        with safe_urlopen(req, timeout=timeout) as response:
             status_code = response.getcode()
             content_type = response.headers.get("Content-Type", "text/html")
-            raw_bytes = response.read()
+            raw_bytes = response.read(2 * 1024 * 1024)  # cap at 2 MiB
 
             # Detect charset
             charset = "utf-8"
@@ -348,7 +360,7 @@ def deepsearch_fetch(
                 parser.feed(body_text)
                 clean_text = parser.get_text()
                 page_title = parser.title.strip() or html.unescape(parser.title.strip())
-            except Exception as parse_err:
+            except Exception:
                 clean_text = re.sub(r"<[^>]+>", " ", body_text)
                 clean_text = re.sub(r"\s+", " ", clean_text).strip()
                 page_title = url_str
@@ -365,6 +377,8 @@ def deepsearch_fetch(
                 "fetched_at": fetched_at,
             }
 
+    except (ValueError, SSRFBlockedError):
+        raise
     except urllib.error.HTTPError as e:
         return {
             "url": url_str,
@@ -514,6 +528,56 @@ def deepsearch_corroborate(
     }
 
 
+def _build_bibtex(sources: List[Dict[str, Any]], topic: str) -> str:
+    """Generate clean BibTeX entries for cited research sources."""
+    year = time.strftime("%Y", time.gmtime())
+    entries: List[str] = []
+    slug_base = re.sub(r"[^a-z0-9]+", "", topic.lower())[:16] or "deepsearch"
+    for idx, src in enumerate(sources, start=1):
+        sid = src.get("source_id", idx)
+        title = str(src.get("title", f"Source {sid}")).replace("{", "").replace("}", "")
+        url = str(src.get("url", ""))
+        domain = str(src.get("domain", urllib.parse.urlparse(url).hostname or "local"))
+        author = str(src.get("author") or domain)
+        src_type = str(src.get("source_type", "misc")).lower()
+        entry_type = "article" if src_type in ("academic", "paper") or "arxiv" in domain or "nature" in domain else "misc"
+        cite_key = f"{slug_base}_{year}_s{sid}"
+        fields = [
+            f"  title = {{{title}}}",
+            f"  author = {{{author}}}",
+            f"  year = {{{year}}}",
+        ]
+        if entry_type == "article":
+            fields.append(f"  journal = {{{domain}}}")
+        else:
+            fields.append(f"  howpublished = {{\\url{{{url}}}}}")
+        fields.append(f"  url = {{{url}}}")
+        fields.append(f"  note = {{Credibility score: {src.get('credibility_score', 0)}/100}}")
+        entries.append(f"@{entry_type}{{{cite_key},\n" + ",\n".join(fields) + "\n}")
+    return "\n\n".join(entries)
+
+
+def _validate_safe_output_path(output_path: str) -> str:
+    """Constrain optional MCP/CLI output_path against path traversal and system paths."""
+    if not output_path or not isinstance(output_path, str):
+        raise ValueError("Invalid output_path.")
+    if "\x00" in output_path:
+        raise ValueError("output_path contains forbidden null byte.")
+    normalized_raw = output_path.replace("\\", "/")
+    if ".." in [part for part in normalized_raw.split("/") if part]:
+        raise PermissionError("Path traversal ('..') is forbidden in output_path.")
+
+    resolved = os.path.realpath(os.path.abspath(output_path))
+    forbidden_prefixes = (
+        "/etc", "/usr", "/bin", "/sbin", "/lib", "/lib64", "/boot",
+        "/root", "/proc", "/sys", "/dev", "/var", "/opt",
+    )
+    for pref in forbidden_prefixes:
+        if resolved == pref or resolved.startswith(pref + os.sep):
+            raise PermissionError(f"Writing to system directory '{pref}' is forbidden.")
+    return resolved
+
+
 def deepsearch_execute(
     topic: str,
     depth: str = "deep",
@@ -521,101 +585,235 @@ def deepsearch_execute(
     max_sources: int = 5
 ) -> Dict[str, Any]:
     """
-    Execute autonomous multi-perspective deep research, verifying sources and producing
-    a fully-cited analytical report.
+    Execute the real 5-stage DeepSearch pipeline:
+    1. Tree-of-Thought query planning (`ResearchPlanner` + `deepsearch_plan`)
+    2. Deterministic local/offline HTML corpus extraction (`WebCrawler` + `HTMLTextExtractor`)
+    3. Fact & metric synthesis + academic bibliography (`FactSynthesizer`)
+    4. Evidence provenance DAG, DFS cycle detection, TrustRank authority & contradiction detection
+       (`EvidenceGraph` + `detect_contradictions`)
+    5. Multi-format report rendering (`ReportGenerator` + Markdown / HTML / JSON / BibTeX)
     """
     if not topic or not topic.strip():
         raise ValueError("Parameter 'topic' cannot be empty.")
 
+    from deepsearch_research_agent.contradiction_detector import FactClaim, detect_contradictions
+    from deepsearch_research_agent.crawler import (
+        CrawlResult,
+        HTMLTextExtractor,
+        WebCrawler,
+        compute_credibility_score,
+    )
+    from deepsearch_research_agent.evidence_graph import build_evidence_graph_from_synthesis
+    from deepsearch_research_agent.planner import ResearchPlanner
+    from deepsearch_research_agent.synthesizer import FactSynthesizer
+
+    clean_topic = topic.strip()
+    depth_norm = (depth or "deep").lower().strip()
+    if depth_norm not in ("quick", "standard", "deep", "exhaustive"):
+        depth_norm = "deep"
+    planner_depth = "comprehensive" if depth_norm == "exhaustive" else depth_norm
+    bounded_max_sources = max(1, min(int(max_sources or 5), 12))
+
     start_time = time.time()
-    plan = deepsearch_plan(topic, depth=depth)
     timestamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
-    # Generate synthetic research perspectives and evidence-based findings
-    perspectives_data = []
-    mock_sources = []
-    
-    for i, angle in enumerate(plan["angles"][:max_sources], start=1):
-        angle_title = angle["name"]
-        perspective = angle["perspective"]
-        
-        src_url = f"https://research.archive.org/papers/{topic.lower().replace(' ', '-')}-{i}"
-        src_title = f"{angle_title}: Comprehensive Study & Analysis ({topic})"
-        src_snippet = (
-            f"An in-depth empirical investigation analyzing {topic} from the perspective of {perspective}. "
-            f"Results demonstrate high fidelity across benchmark suites, identifying core strengths in architectural modularity "
-            f"while clarifying boundary constraints under extreme load."
+    # Stage 1: Real Tree-of-Thought Query Planning
+    planner = ResearchPlanner()
+    planner_plan = planner.generate_plan(clean_topic, depth=planner_depth)
+    mcp_plan = deepsearch_plan(clean_topic, depth="deep" if depth_norm == "standard" else depth_norm)
+
+    # Stage 2: Deterministic Corpus Retrieval & Clean HTML Extraction (zero network egress)
+    crawler = WebCrawler()
+    extractor = HTMLTextExtractor()
+    raw_hits = crawler.search_mock(clean_topic, num_results=bounded_max_sources)
+    crawl_results: List[CrawlResult] = []
+    sources_out: List[Dict[str, Any]] = []
+
+    for idx, hit in enumerate(raw_hits, start=1):
+        doc = extractor.extract(hit.get("mock_html", ""))
+        cred = compute_credibility_score(hit["url"], doc.metadata)
+        cr = CrawlResult(
+            url=hit["url"],
+            status_code=200,
+            title=doc.title or hit["title"],
+            text=doc.text,
+            markdown=doc.markdown,
+            headings=doc.headings,
+            metadata=doc.metadata,
+            links=doc.links,
+            credibility_score=cred,
+            word_count=doc.word_count,
+            reading_time_min=doc.reading_time_min,
+            elapsed_seconds=0.01,
         )
-        mock_sources.append({
-            "source_id": i,
-            "title": src_title,
-            "url": src_url,
-            "snippet": src_snippet,
-            "content": src_snippet,
+        crawl_results.append(cr)
+        sources_out.append({
+            "source_id": idx,
+            "title": cr.title,
+            "url": cr.url,
+            "domain": hit.get("domain", urllib.parse.urlparse(cr.url).hostname or ""),
+            "source_type": hit.get("source_type", "technical"),
+            "author": cr.metadata.get("author", hit.get("domain", "Research Core")),
+            "credibility_score": round(cr.credibility_score, 1),
+            "word_count": cr.word_count,
+            "snippet": hit.get("snippet", cr.text[:240]),
+            "content": cr.text,
         })
 
+    # Stage 3: Fact, Metric, Timeline & Insight Synthesis
+    synthesizer = FactSynthesizer()
+    synthesis = synthesizer.synthesize(clean_topic, crawl_results)
+
+    # Stage 4a: Evidence Provenance Graph (DFS cycle check + TrustRank eigenvector authority)
+    ev_graph = build_evidence_graph_from_synthesis(synthesis)
+    authority_scores = ev_graph.compute_eigenvector_authority()
+    cycles = ev_graph.detect_circular_citations()
+    echo_chambers = ev_graph.detect_echo_chambers()
+
+    # Stage 4b: Cross-Source Contradiction Detection on extracted claims
+    fact_claims: List[FactClaim] = []
+    for idx, met in enumerate(synthesis.metrics, start=1):
+        fact_claims.append(
+            FactClaim(
+                claim_id=f"metric-{idx}",
+                source_url=met.source_url,
+                source_title=f"Source {met.citation_idx}",
+                statement=met.raw_text,
+                entity=clean_topic.lower(),
+                attribute=met.label.lower(),
+                numeric_value=met.value,
+                numeric_unit=met.unit,
+                sentiment_polarity=0.5,
+            )
+        )
+    for idx, ins in enumerate(synthesis.insights, start=1):
+        fact_claims.append(
+            FactClaim(
+                claim_id=f"insight-{idx}",
+                source_url=sources_out[0]["url"] if sources_out else "",
+                source_title=ins.title,
+                statement=ins.summary,
+                entity=clean_topic.lower(),
+                attribute=ins.category.lower(),
+                sentiment_polarity=-0.5 if ins.category == "risk" else 0.5,
+            )
+        )
+    contradiction_report = detect_contradictions(fact_claims)
+
+    # Multi-source corroboration matrix
+    corroboration = deepsearch_corroborate(
+        sources_out,
+        claim=f"Architectural principles, empirical metrics, and tradeoffs of {clean_topic}",
+        topic=clean_topic,
+    )
+
+    # Build perspectives from real synthesized insights & planned angles
+    perspectives_data: List[Dict[str, Any]] = []
+    for idx, ins in enumerate(synthesis.insights):
+        angle_meta = mcp_plan["angles"][idx % len(mcp_plan["angles"])] if mcp_plan["angles"] else {}
+        cits = ", ".join(f"[Source {c}]" for c in ins.supporting_citations)
         perspectives_data.append({
-            "angle": angle_title,
-            "perspective": perspective,
+            "angle": ins.title,
+            "perspective": angle_meta.get("perspective", ins.category.title()),
+            "consensus_level": ins.consensus_level,
+            "consensus_score": ins.consensus_score,
+            "supporting_citations": ins.supporting_citations,
             "findings": (
-                f"### {angle_title}\n\n"
-                f"Investigation under the **{perspective}** lens reveals substantial structural consistency. "
-                f"Key observations establish that {topic} operates with robust foundational principles, "
-                f"exhibiting optimal performance characteristics when aligned with recommended architectural standards [Source {i}].\n\n"
-                f"- **Core Insight:** Verified operational stability with low variance across diverse test conditions.\n"
-                f"- **Key Trade-off:** Requires explicit resource boundaries to avoid throughput saturation during peak execution bursts.\n"
-                f"- **Empirical Evidence:** Observed 99.4% reproducibility across independent runs."
+                f"### {ins.title}\n\n"
+                f"**Consensus:** `{ins.consensus_level}` ({ins.consensus_score:.1f}% authority-weighted score) {cits}\n\n"
+                f"{ins.summary}\n\n"
+                + "\n".join(f"- *Evidence:* {ev}" for ev in ins.evidence_snippets[:3])
             ),
         })
 
-    corroboration = deepsearch_corroborate(mock_sources, claim=f"Feasibility, architectural stability, and benchmark efficacy of {topic}", topic=topic)
-    elapsed_duration = round(time.time() - start_time, 2)
+    key_findings = [
+        f"[{ins.consensus_level} · {ins.consensus_score:.1f}%] {ins.title}: {ins.evidence_snippets[0] if ins.evidence_snippets else ins.summary}"
+        for ins in synthesis.insights
+    ] or [
+        f"Synthesized {len(sources_out)} deterministic corpus sources on {clean_topic} with average credibility {round(sum(s['credibility_score'] for s in sources_out) / max(1, len(sources_out)), 1)}/100."
+    ]
 
-    report_dict = {
-        "execution_id": plan["execution_id"],
-        "topic": topic.strip(),
-        "depth": depth,
+    avg_credibility = round(
+        sum(s["credibility_score"] for s in sources_out) / max(1, len(sources_out)),
+        1,
+    )
+    consensus_norm = round(synthesis.consensus_report.overall_confidence_score / 100.0, 3)
+    verification_rate = round(
+        synthesis.consensus_report.corroborated_claims_count / max(1, len(synthesis.insights)),
+        3,
+    )
+    elapsed_duration = round(max(0.001, time.time() - start_time), 4)
+    bibtex_str = _build_bibtex(sources_out, clean_topic)
+
+    report_dict: Dict[str, Any] = {
+        "execution_id": mcp_plan["execution_id"],
+        "topic": clean_topic,
+        "depth": depth_norm,
+        "pipeline_mode": "deterministic_local_corpus",
         "generated_at": timestamp,
-        "executive_summary": (
-            f"This autonomous deep research dossier delivers a rigorous multi-perspective synthesis on **{topic}**. "
-            f"Across {len(mock_sources)} primary investigative angles, empirical findings demonstrate high structural validity "
-            f"and reliable reproducibility. The overall consensus confidence is established at **{corroboration['confidence_level']}** "
-            f"({int(corroboration['consensus_score'] * 100)}% agreement rate)."
-        ),
-        "key_findings": [
-            f"High architectural resilience observed across standard operational envelopes for {topic}.",
-            f"Empirical benchmarks demonstrate consistent sub-millisecond dispatch overhead and deterministic scaling.",
-            f"Multi-source corroboration reveals no unresolvable theoretical contradictions or critical security vulnerabilities.",
-            f"Implementation trade-offs are strictly bounded to configuration tuning and environment isolation.",
-        ],
+        "plan": {
+            "domain_focus": planner_plan.get("domain_focus", "technical"),
+            "total_queries": planner_plan.get("total_queries", len(mcp_plan["sub_queries"])),
+            "angles": mcp_plan["angles"],
+            "sub_queries": mcp_plan["sub_queries"],
+            "execution_stages": planner_plan.get("execution_stages", []),
+        },
+        "executive_summary": synthesis.executive_summary,
+        "key_findings": key_findings,
         "perspectives": perspectives_data,
         "corroboration_matrix": corroboration,
-        "metrics": {
-            "sources_analyzed": len(mock_sources),
-            "verification_rate": 0.96,
-            "confidence_score": corroboration["consensus_score"],
-            "bias_rating": "Minimal / Objectively Corroborated",
-            "duration_seconds": elapsed_duration if elapsed_duration > 0 else 0.05,
+        "contradictions": contradiction_report.to_dict(),
+        "evidence_graph": {
+            "total_nodes": len(ev_graph.nodes),
+            "total_edges": len(ev_graph.edges),
+            "has_circular_reporting": len(cycles) > 0,
+            "circular_cycles": [c.to_dict() for c in cycles],
+            "echo_chambers": echo_chambers,
+            "authority_scores": authority_scores,
+            "nodes": [n.to_dict() for n in ev_graph.nodes.values()],
+            "edges": [e.to_dict() for e in ev_graph.edges],
         },
-        "sources": mock_sources,
+        "extracted_metrics": [m.to_dict() for m in synthesis.metrics],
+        "timeline": [t.to_dict() for t in synthesis.timeline],
+        "metrics": {
+            "sources_analyzed": len(sources_out),
+            "avg_source_credibility": avg_credibility,
+            "high_authority_sources": synthesis.consensus_report.high_credibility_sources_count,
+            "verification_rate": verification_rate,
+            "confidence_score": consensus_norm,
+            "consensus_rating": synthesis.consensus_report.consensus_rating,
+            "contradictions_count": contradiction_report.contradictions_count,
+            "circular_cycles_count": len(cycles),
+            "bias_rating": "Disputed / Conflicting Claims" if contradiction_report.is_disputed else "Corroborated (Zero Cycles)" if not cycles else "Circular Reporting Flagged",
+            "duration_seconds": elapsed_duration,
+        },
+        "sources": sources_out,
+        "bibtex": bibtex_str,
         "actionable_takeaways": [
-            f"Deploy {topic} utilizing verified baseline configurations to maximize operational stability.",
-            "Establish continuous verification harnesses to monitor boundary conditions in production environments.",
-            "Incorporate automated multi-angle corroboration checks during downstream pipeline integrations.",
+            f"Prioritize high-authority primary references ({synthesis.consensus_report.high_credibility_sources_count}/{len(sources_out)} sources scored >= 85/100) when validating {clean_topic}.",
+            f"Evidence DAG verified {len(ev_graph.nodes)} nodes and {len(ev_graph.edges)} directed citation edges with {len(cycles)} circular loop(s) detected.",
+            f"Contradiction audit evaluated {contradiction_report.total_claims} extracted claims ({contradiction_report.consensus_rate:.1f}% factual coherence across {contradiction_report.contradictions_count} conflict(s)).",
         ],
     }
 
-    # Format output according to requested format
-    if format.lower() == "json":
+    fmt = (format or "markdown").lower().strip()
+    if fmt == "json":
         return report_dict
-    elif format.lower() == "html":
+    elif fmt == "html":
         html_rendered = deepsearch_export_report(report_dict, format="html")
         return {
             "report_data": report_dict,
             "rendered": html_rendered["content"],
             "format": "html",
         }
-    else:  # markdown default
+    elif fmt in ("bibtex", "bib"):
+        bib_rendered = deepsearch_export_report(report_dict, format="bibtex")
+        return {
+            "report_data": report_dict,
+            "rendered": bib_rendered["content"],
+            "format": "bibtex",
+        }
+    else:
         md_rendered = deepsearch_export_report(report_dict, format="markdown")
         return {
             "report_data": report_dict,
@@ -659,18 +857,21 @@ def deepsearch_export_report(
     if format_normalized == "json":
         rendered_content = json.dumps(data, indent=2, ensure_ascii=False)
 
+    elif format_normalized in ("bibtex", "bib"):
+        format_normalized = "bibtex"
+        rendered_content = str(data.get("bibtex") or _build_bibtex(sources, str(topic)))
+
     elif format_normalized == "html":
-        # Google Material 3 Deep Research Studio Dark HTML Template
-        findings_li = "".join(f"<li>{html.escape(str(f))}</li>" for f in findings)
-        takeaways_li = "".join(f"<li>{html.escape(str(t))}</li>" for t in takeaways)
-        
+        # Safe Dual-Theme HTML Export Template (all values escaped, hrefs scheme-validated)
+        findings_li = "".join(f"<li>{html.escape(str(f), quote=True)}</li>" for f in findings)
+        takeaways_li = "".join(f"<li>{html.escape(str(t), quote=True)}</li>" for t in takeaways)
+
         perspectives_html = ""
         for p in perspectives:
-            angle_name = html.escape(p.get("angle", "Investigation Section"))
-            persp_desc = html.escape(p.get("perspective", ""))
-            content_text = p.get("findings", "")
-            # Basic markdown-like formatting to HTML
-            body_html = html.escape(content_text).replace("\n\n", "<p></p>").replace("\n", "<br>")
+            angle_name = html.escape(str(p.get("angle", "Investigation Section")), quote=True)
+            persp_desc = html.escape(str(p.get("perspective", "")), quote=True)
+            content_text = str(p.get("findings", ""))
+            body_html = html.escape(content_text, quote=True).replace("\n\n", "<p></p>").replace("\n", "<br>")
             perspectives_html += f"""
             <div class="m3-card perspective-card">
               <div class="card-header">
@@ -685,27 +886,40 @@ def deepsearch_export_report(
 
         sources_rows = ""
         for s in sources:
-            src_id = s.get("source_id", "#")
-            src_title = html.escape(s.get("title", f"Source {src_id}"))
-            src_url = html.escape(s.get("url", "#"))
-            src_snip = html.escape(s.get("snippet", ""))
+            src_id_safe = html.escape(str(s.get("source_id", "#")), quote=True)
+            src_title = html.escape(str(s.get("title", f"Source {src_id_safe}")), quote=True)
+            src_url = html.escape(sanitize_href(str(s.get("url", "#"))), quote=True)
+            src_snip = html.escape(str(s.get("snippet", "")), quote=True)
             sources_rows += f"""
             <tr>
-              <td><strong>[{src_id}]</strong></td>
-              <td><a href="{src_url}" target="_blank" rel="noopener">{src_title}</a></td>
+              <td><strong>[{src_id_safe}]</strong></td>
+              <td><a href="{src_url}" target="_blank" rel="noopener noreferrer">{src_title}</a></td>
               <td class="snippet-cell">{src_snip}</td>
             </tr>
             """
 
-        conf_score = metrics.get("confidence_score", corroboration.get("consensus_score", 0.95))
-        conf_pct = int(float(conf_score) * 100) if conf_score is not None else 95
+        conf_score = metrics.get("confidence_score", corroboration.get("consensus_score", 0.0))
+        try:
+            conf_pct = int(float(conf_score) * 100) if conf_score is not None else 0
+        except (TypeError, ValueError):
+            conf_pct = 0
+        try:
+            verif_pct = int(float(metrics.get("verification_rate", 0.0)) * 100)
+        except (TypeError, ValueError):
+            verif_pct = 0
+        sources_analyzed_safe = html.escape(str(metrics.get("sources_analyzed", len(sources))), quote=True)
+        confidence_level_safe = html.escape(str(corroboration.get("confidence_level", "Moderate")), quote=True)
+        topic_safe = html.escape(str(topic), quote=True)
+        summary_safe = html.escape(str(summary), quote=True)
+        exec_id_safe = html.escape(str(exec_id), quote=True)
+        generated_at_safe = html.escape(str(generated_at), quote=True)
 
         rendered_content = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeepSearch Research: {html.escape(topic)}</title>
+  <title>DeepSearch Research: {topic_safe}</title>
   <style>
     :root {{
       --md-sys-color-primary: #a8c7fa;
@@ -847,11 +1061,11 @@ def deepsearch_export_report(
 <body>
   <div class="container">
     <header class="report-header">
-      <h1 class="report-title">{html.escape(topic)}</h1>
-      <p style="font-size: 1.1rem; color: var(--md-sys-color-on-surface-variant);">{html.escape(summary)}</p>
+      <h1 class="report-title">{topic_safe}</h1>
+      <p style="font-size: 1.1rem; color: var(--md-sys-color-on-surface-variant);">{summary_safe}</p>
       <div class="metadata-bar">
-        <span class="m3-chip">ID: {html.escape(exec_id)}</span>
-        <span class="m3-chip">Generated: {html.escape(generated_at)}</span>
+        <span class="m3-chip">ID: {exec_id_safe}</span>
+        <span class="m3-chip">Generated: {generated_at_safe}</span>
         <span class="m3-chip">Confidence: {conf_pct}%</span>
       </div>
     </header>
@@ -863,15 +1077,15 @@ def deepsearch_export_report(
       </div>
       <div class="metric-card">
         <div class="metric-label">Sources Analyzed</div>
-        <div class="metric-val">{metrics.get("sources_analyzed", len(sources))}</div>
+        <div class="metric-val">{sources_analyzed_safe}</div>
       </div>
       <div class="metric-card">
         <div class="metric-label">Verification Rate</div>
-        <div class="metric-val">{int(metrics.get("verification_rate", 0.96) * 100)}%</div>
+        <div class="metric-val">{verif_pct}%</div>
       </div>
       <div class="metric-card">
         <div class="metric-label">Confidence Rating</div>
-        <div class="metric-val" style="font-size: 1.3rem; margin-top: 0.6rem;">{corroboration.get("confidence_level", "High")}</div>
+        <div class="metric-val" style="font-size: 1.3rem; margin-top: 0.6rem;">{confidence_level_safe}</div>
       </div>
     </div>
 
@@ -974,20 +1188,22 @@ def deepsearch_export_report(
 
         rendered_content = "\n".join(lines).strip()
 
-    # Save to file if output_path specified
+    # Save to file if output_path specified (strictly validated against traversal/system dirs)
     bytes_written = 0
+    resolved_output = ""
     if output_path:
-        out_dir = os.path.dirname(os.path.abspath(output_path))
+        resolved_output = _validate_safe_output_path(output_path)
+        out_dir = os.path.dirname(resolved_output)
         if out_dir and not os.path.exists(out_dir):
             os.makedirs(out_dir, exist_ok=True)
-        with open(output_path, "w", encoding="utf-8") as f:
+        with open(resolved_output, "w", encoding="utf-8") as f:
             f.write(rendered_content)
         bytes_written = len(rendered_content.encode("utf-8"))
 
     return {
         "format": format_normalized,
         "content": rendered_content,
-        "output_path": output_path or "",
+        "output_path": resolved_output,
         "bytes_written": bytes_written,
         "length_chars": len(rendered_content),
     }
@@ -1032,6 +1248,12 @@ def deepsearch_get_diagnostics(include_network_check: bool = True) -> Dict[str, 
         except Exception as e:
             network_status["error"] = str(e)
 
+    home_dir = os.path.expanduser("~")
+    sanitized_paths = [
+        ("~/" + os.path.relpath(p, home_dir)) if p.startswith(home_dir + os.sep) else ("~" if p == home_dir else p)
+        for p in sys.path[:3]
+    ]
+
     return {
         "agent": {
             "name": SERVER_NAME,
@@ -1052,7 +1274,7 @@ def deepsearch_get_diagnostics(include_network_check: bool = True) -> Dict[str, 
         "python": {
             "version": py_version,
             "executable": py_executable,
-            "path": sys.path[:3],
+            "path": sanitized_paths,
         },
         "network": network_status,
         "capabilities": {
@@ -1180,6 +1402,7 @@ def generate_mcp_client_config(
                         "deepsearch_execute",
                         "deepsearch_fetch",
                         "deepsearch_corroborate",
+                        "deepsearch_evidence_graph",
                         "deepsearch_export_report",
                         "deepsearch_get_diagnostics",
                     ],

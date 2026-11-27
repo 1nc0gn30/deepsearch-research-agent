@@ -477,10 +477,14 @@ class EvidenceGraph:
 
         # Title and Header
         svg_parts.append(f'  <g transform="translate(24, 32)">')
-        svg_parts.append(f'    <text fill="{primary_color}" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">{html.escape(title)}</text>')
+        svg_parts.append(
+            f'    <text fill="{primary_color}" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">{html.escape(str(title), quote=True)}</text>'
+        )
         cycle_badge = f' | Cycles Detected: {len(cycles)}' if cycles else ' | Provenance Integrity: Verified'
         badge_color = danger_color if cycles else accent_color
-        svg_parts.append(f'    <text x="0" y="20" fill="{badge_color}" font-family="Roboto, sans-serif" font-size="12">{badge_color and cycle_badge}</text>')
+        svg_parts.append(
+            f'    <text x="0" y="20" fill="{badge_color}" font-family="Roboto, sans-serif" font-size="12">{html.escape(cycle_badge, quote=True)}</text>'
+        )
         svg_parts.append(f'  </g>')
 
         # Draw Edges
@@ -504,7 +508,7 @@ class EvidenceGraph:
                 # Edge relation label
                 mid_x = (x1 + x2) / 2.0
                 mid_y = (y1 + y2) / 2.0
-                rel_clean = edge.relation.replace("_", " ")
+                rel_clean = html.escape(str(edge.relation).replace("_", " "), quote=True)
                 svg_parts.append(
                     f'    <text x="{mid_x:.1f}" y="{mid_y - 4:.1f}" fill="{text_dim}" '
                     f'font-family="Roboto, sans-serif" font-size="9" text-anchor="middle">{rel_clean}</text>'
@@ -529,7 +533,7 @@ class EvidenceGraph:
                 f'stroke="{border_color}" stroke-width="2"/>'
             )
             # Node Type pill
-            type_pill = node.node_type.replace("_", " ").upper()[:12]
+            type_pill = html.escape(str(node.node_type).replace("_", " ").upper()[:12], quote=True)
             svg_parts.append(
                 f'      <text x="8" y="16" fill="{border_color}" font-family="Roboto, sans-serif" '
                 f'font-size="9" font-weight="bold">{type_pill}</text>'
@@ -540,10 +544,10 @@ class EvidenceGraph:
                 f'font-size="9" text-anchor="end">{node.authority_score:.1f}</text>'
             )
             # Node Label (truncated)
-            disp_label = (node.label[:18] + '..') if len(node.label) > 18 else node.label
+            disp_label = (str(node.label)[:18] + '..') if len(str(node.label)) > 18 else str(node.label)
             svg_parts.append(
                 f'      <text x="8" y="34" fill="{text_primary}" font-family="Roboto, sans-serif" '
-                f'font-size="11" font-weight="500">{html.escape(disp_label)}</text>'
+                f'font-size="11" font-weight="500">{html.escape(disp_label, quote=True)}</text>'
             )
             svg_parts.append(f'    </g>')
 
@@ -640,15 +644,16 @@ def build_evidence_graph_from_synthesis(synthesis_data: Union[Dict[str, Any], An
         else:
             return graph
 
-    citations = synthesis_data.get("citations", [])
+    citations = synthesis_data.get("citations") or synthesis_data.get("bibliography", [])
     # Add source citation nodes
     for cit in citations:
         c_id = f"source_{cit.get('citation_id', 1)}"
         graph.add_node(
             node_id=c_id,
             node_type="primary_source",
-            label=cit.get("title", c_id),
+            label=cit.get("domain") or cit.get("title", c_id),
             metadata={
+                "title": cit.get("title", c_id),
                 "url": cit.get("url", ""),
                 "domain": cit.get("domain", ""),
                 "credibility_score": cit.get("credibility_score", 0.8),

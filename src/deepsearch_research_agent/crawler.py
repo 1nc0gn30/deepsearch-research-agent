@@ -25,6 +25,8 @@ import urllib.request
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+from deepsearch_research_agent.url_guard import SSRFBlockedError, safe_urlopen, validate_fetch_url
+
 
 # ---------------------------------------------------------------------------
 # Data Models
@@ -611,6 +613,26 @@ class WebCrawler:
         start_time = time.time()
         req_timeout = timeout or self.timeout
 
+        try:
+            validated_url = validate_fetch_url(url, resolve_dns=True)
+        except (ValueError, SSRFBlockedError) as e:
+            elapsed = time.time() - start_time
+            return CrawlResult(
+                url=url,
+                status_code=403 if isinstance(e, SSRFBlockedError) else 400,
+                title="Blocked URL",
+                text="",
+                markdown="",
+                headings=[],
+                metadata={},
+                links=[],
+                credibility_score=0.0,
+                word_count=0,
+                reading_time_min=0.0,
+                error=str(e),
+                elapsed_seconds=round(elapsed, 3),
+            )
+
         headers = {
             "User-Agent": self.user_agent,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -619,11 +641,11 @@ class WebCrawler:
             "Connection": "close",
         }
 
-        req = urllib.request.Request(url, headers=headers)
+        req = urllib.request.Request(validated_url, headers=headers)
         ssl_ctx = self._create_ssl_context()
 
         try:
-            with urllib.request.urlopen(req, timeout=req_timeout, context=ssl_ctx) as resp:
+            with safe_urlopen(req, timeout=req_timeout, context=ssl_ctx) as resp:
                 status_code = resp.status if hasattr(resp, "status") else 200
                 raw_bytes = resp.read()
                 
