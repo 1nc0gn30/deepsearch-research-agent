@@ -1,6 +1,6 @@
 {
   "name": "deepsearch-research-agent",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Zero-dependency multi-source deep research agent with Tree-of-Thought query planning, citation provenance graphs, contradiction detection, and dual-theme DeepSearch Studio.",
   "main": "electron/main.js",
   "bin": {

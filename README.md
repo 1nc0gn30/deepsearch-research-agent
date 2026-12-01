@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="assets/hero-banner.svg" alt="DeepSearch Research Agent &amp; Studio v2.6.0 Banner" width="100%" />
+  <img src="assets/hero-banner.svg" alt="DeepSearch Research Agent &amp; Studio v2.7.0 Banner" width="100%" />
 </div>
 
-# DeepSearch Research Agent & Studio (`v2.6.0`)
+# DeepSearch Research Agent & Studio (`v2.7.0`)
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -81,7 +81,7 @@ Registered MCP tools:
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET`/`HEAD` | `/health`, `/api/health` | Service health status (`version: "2.6.0"`) |
+| `GET`/`HEAD` | `/health`, `/api/health` | Service health status (`version: "2.7.0"`) |
 | `GET`/`HEAD` | `/api/stats` | Pipeline and security guard metrics |
 | `GET` | `/api/diagnostics` | Runtime environment & capability diagnostics |
 | `GET` | `/api/mcp/config` | Copyable MCP configs for Claude Desktop, Cursor, Cline, and Zed |

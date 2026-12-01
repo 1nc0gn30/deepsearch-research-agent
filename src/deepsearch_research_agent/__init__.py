@@ -67,7 +67,7 @@ from deepsearch_research_agent.url_guard import (
     validate_fetch_url,
 )
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 
 __all__ = [
     # compat

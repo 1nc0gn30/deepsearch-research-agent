@@ -1,5 +1,5 @@
 /**
- * DeepSearch Deterministic Client Research Engine (v2.6.0)
+ * DeepSearch Deterministic Client Research Engine (v2.7.0)
  *
  * Dual-mode module: runs natively in the browser (attached to window.DeepSearchEngine)
  * AND can be imported by Node.js unit tests (tests/test_frontend_engine.mjs).
@@ -18,7 +18,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const ENGINE_VERSION = '2.6.0';
+  const ENGINE_VERSION = '2.7.0';
 
   const HIGH_AUTHORITY_DOMAINS = {
     'arxiv.org': 96.0,
@@ -608,6 +608,40 @@
     return report;
   }
 
+  const HISTORY_CAP = 20;
+
+  function buildHistoryRecord(report) {
+    if (!report || typeof report !== 'object' || typeof report.topic !== 'string' || !report.topic.trim()
+        || !report.metrics || typeof report.metrics !== 'object') {
+      return { isValid: false, error: 'buildHistoryRecord requires a report with topic + metrics' };
+    }
+    const m = report.metrics;
+    const consensus = Number(m.consensus_rate ?? (m.confidence_score != null ? m.confidence_score * 100 : NaN));
+    const disputes = Number(m.contradictions_count ?? 0);
+    const verdict = disputes > 0 ? 'Disputed' : (Number.isFinite(consensus) && consensus >= 80 ? 'Robust' : 'Mixed');
+    return {
+      isValid: true,
+      record: {
+        id: String(report.execution_id || `${Date.now()}`),
+        topic: report.topic.trim().slice(0, 120),
+        at: report.generated_at || new Date().toISOString(),
+        depth: String(report.depth || ''),
+        sources: Number(m.sources_analyzed) || 0,
+        avgCred: Number(m.avg_source_credibility) || 0,
+        consensus: Number.isFinite(consensus) ? Math.round(consensus * 10) / 10 : null,
+        disputes: Number.isFinite(disputes) ? disputes : 0,
+        verdict,
+      },
+    };
+  }
+
+  function appendHistory(list, record, cap) {
+    const capN = Math.max(1, Math.min(Number(cap) || HISTORY_CAP, 50));
+    const out = Array.isArray(list) ? list.filter((r) => r && typeof r === 'object' && r.id !== (record && record.id)) : [];
+    if (record && typeof record === 'object' && typeof record.topic === 'string') out.unshift(record);
+    return out.slice(0, capN);
+  }
+
   return {
     ENGINE_VERSION,
     decomposeTopic,
@@ -619,5 +653,7 @@
     exportMarkdown,
     exportJson,
     exportBibtex,
+    buildHistoryRecord,
+    appendHistory,
   };
 });

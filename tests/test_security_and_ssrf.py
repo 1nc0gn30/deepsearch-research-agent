@@ -271,7 +271,7 @@ class TestSecurityAndSSRF(unittest.TestCase):
         self.assertIn("contradictions", res)
         self.assertIn("bibtex", res)
         self.assertIn("@", res["bibtex"])
-        self.assertEqual(SERVER_VERSION, "2.6.0")
+        self.assertEqual(SERVER_VERSION, "2.7.0")
 
 
 if __name__ == "__main__":

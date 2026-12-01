@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DeepSearch Research Agent & Studio v2.6.0 — Canonical ZothOS CLI Wrapper.
+DeepSearch Research Agent & Studio v2.7.0 — Canonical ZothOS CLI Wrapper.
 
 Dynamically resolves runtime root (/opt/deepsearch-research-agent -> script-relative
 repo -> $DEEPSEARCH_HOME) with zero literal home-directory paths anywhere in source
@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 from typing import Optional
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 TOOL_ID = "deepsearch-research-agent"
 DEFAULT_PORT = 8122
 

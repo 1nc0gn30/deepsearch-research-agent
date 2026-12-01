@@ -36,7 +36,7 @@ logger = logging.getLogger("deepsearch_research_agent.mcp_server")
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "deepsearch-research-agent"
-SERVER_VERSION = "2.6.0"
+SERVER_VERSION = "2.7.0"
 
 
 # =====================================================================

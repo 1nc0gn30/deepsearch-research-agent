@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DeepSearch Research Agent & Studio v2.6.0 — Real Unicode U+2800 Braille TUI.
+DeepSearch Research Agent & Studio v2.7.0 — Real Unicode U+2800 Braille TUI.
 
 Imports deepsearch_research_agent directly, executes a live QueryPlanner +
 EvidenceGraph TrustRank & DFS cycle-detection pass, renders a 2x4 sub-pixel
@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 BRAILLE_BASE = 0x2800
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 DEFAULT_PORT = 8122
 
 

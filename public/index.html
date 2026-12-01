@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeepSearch Research Agent &amp; Studio v2.6.0 — Multi-Source Grounded Synthesis</title>
+  <title>DeepSearch Research Agent &amp; Studio v2.7.0 — Multi-Source Grounded Synthesis</title>
   <meta name="description" content="Zero-dependency 5-stage Tree-of-Thought research workstation with SSRF-guarded extraction, directed citation provenance graphs, contradiction detection, MCP server, and Markdown/JSON/BibTeX exports.">
   <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
   <meta name="robots" content="index, follow">
@@ -13,14 +13,14 @@
 
   <!-- OpenGraph & Twitter Card -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DeepSearch Research Agent &amp; Studio v2.6.0">
+  <meta property="og:title" content="DeepSearch Research Agent &amp; Studio v2.7.0">
   <meta property="og:description" content="5-stage Tree-of-Thought research pipeline, citation provenance DAG, contradiction matrix, 7 MCP tools, and Markdown/JSON/BibTeX exports. 100% open access.">
   <meta property="og:url" content="https://deepsearch.nullai.tech/">
   <meta property="og:image" content="https://deepsearch.nullai.tech/banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="DeepSearch Research Agent &amp; Studio v2.6.0">
+  <meta name="twitter:title" content="DeepSearch Research Agent &amp; Studio v2.7.0">
   <meta name="twitter:description" content="Zero-dependency multi-source deep research workstation with citation DAGs, contradiction detection, and BibTeX exports.">
   <meta name="twitter:image" content="https://deepsearch.nullai.tech/banner.png">
 
@@ -35,7 +35,7 @@
         "name": "DeepSearch Research Agent & Studio",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows, Web",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://deepsearch.nullai.tech/",
         "description": "Zero-dependency 5-stage Tree-of-Thought research agent with citation provenance graphs, DFS circular-citation detection, contradiction auditing, 7 MCP tools, and Markdown/JSON/BibTeX exports.",
         "isAccessibleForFree": true,
@@ -723,6 +723,54 @@
       margin-top: 10px;
     }
 
+    .history-panel {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+    }
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-weight: 700;
+    }
+    .history-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .history-list li {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 6px;
+      min-width: 0;
+    }
+    .history-topic {
+      flex: 1 1 220px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .history-meta {
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     /* Single Support Strip & Footer */
     .support-bar {
       display: flex;
@@ -794,7 +842,7 @@
         <div>
           <h1 class="brand-title">DeepSearch Research Agent &amp; Studio</h1>
           <div class="badge-group">
-            <span class="pill pill-gold mono">v2.6.0</span>
+            <span class="pill pill-gold mono">v2.7.0</span>
             <span class="pill pill-emerald mono">100% OPEN ACCESS</span>
             <span id="daemonStatusBadge" class="pill pill-cyan mono">PROBING :8122...</span>
           </div>
@@ -853,6 +901,14 @@
 
       <div id="executionStatus" class="status-banner mono" role="status" aria-live="polite">
         Ready — click "Run Deep Research" to execute the 5-stage pipeline via local :8122 API (or offline engine).
+      </div>
+
+      <div id="historyPanel" class="history-panel" aria-label="Recent Research Sessions">
+        <div class="history-head">
+          <span>Recent Research <span id="historyCount" class="mono"></span></span>
+          <button type="button" id="clearHistoryBtn" class="btn-subtle">Clear History</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
       </div>
     </section>
 
@@ -1526,8 +1582,68 @@
         radarHost.appendChild(rSvg);
       }
 
+      const HISTORY_KEY = 'deepsearch_history_v1';
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_KEY);
+          const list = JSON.parse(raw || '[]');
+          return Array.isArray(list) ? list.filter((r) => r && typeof r.topic === 'string').slice(0, 20) : [];
+        } catch (_) { return []; }
+      }
+
+      function saveHistory(list) {
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 20))); } catch (_) {}
+      }
+
+      function renderHistory() {
+        const list = loadHistory();
+        $('historyCount').textContent = list.length ? `(${list.length})` : '';
+        const ul = $('historyList');
+        while (ul.firstChild) ul.removeChild(ul.firstChild);
+        if (!list.length) {
+          const li = document.createElement('li');
+          const s = document.createElement('span');
+          s.className = 'history-meta';
+          s.textContent = 'No research sessions yet — run your first synthesis above.';
+          li.appendChild(s);
+          ul.appendChild(li);
+          return;
+        }
+        list.forEach((r) => {
+          const li = document.createElement('li');
+          const t = document.createElement('span');
+          t.className = 'history-topic';
+          t.title = r.topic;
+          t.textContent = r.topic;
+          const m = document.createElement('span');
+          m.className = 'history-meta mono';
+          m.textContent = `${r.verdict || ''} · ${r.consensus != null ? r.consensus + '%' : '—'} · ${r.sources || 0} src`;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn-subtle';
+          b.textContent = 'Re-run';
+          b.addEventListener('click', () => {
+            $('researchQueryInput').value = r.topic || '';
+            executeResearch();
+          });
+          li.appendChild(t);
+          li.appendChild(m);
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+      }
+
+      function recordRun(report) {
+        const built = window.DeepSearchEngine.buildHistoryRecord(report);
+        if (!built.isValid) return;
+        saveHistory(window.DeepSearchEngine.appendHistory(loadHistory(), built.record));
+        renderHistory();
+      }
+
       function renderReport(report) {
         currentReport = report;
+        recordRun(report);
         const m = report.metrics || {};
         const confPct = Math.round((Number(m.confidence_score) || 0) * 100);
 
@@ -1707,7 +1823,7 @@
 
         const tutorial = window.createSovereignTutorial && window.createSovereignTutorial({
           toolId: 'deepsearch-v26',
-          toolName: 'DeepSearch Research Studio v2.6.0',
+          toolName: 'DeepSearch Research Studio v2.7.0',
           tagline: '5-Stage Tree-of-Thought Research & Citation Provenance',
           steps: [
             { title: 'Decompose Any Topic', desc: 'Enter any custom hypothesis and select Quick (3), Deep (5), or Exhaustive (8) angles.' },
@@ -1763,6 +1879,13 @@
           copyToClipboard(SOLANA_WALLET, `Copied Solana tip address: ${SOLANA_WALLET}`);
         });
 
+        $('clearHistoryBtn').addEventListener('click', () => {
+          saveHistory([]);
+          renderHistory();
+          setStatus('Research history cleared (local browser storage only).');
+        });
+
+        renderHistory();
         await probeDaemonHealth();
         await executeResearch();
       });
