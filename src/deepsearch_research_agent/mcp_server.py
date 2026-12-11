@@ -568,13 +568,24 @@ def _validate_safe_output_path(output_path: str) -> str:
         raise PermissionError("Path traversal ('..') is forbidden in output_path.")
 
     resolved = os.path.realpath(os.path.abspath(output_path))
+    resolved_norm = resolved.replace("\\", "/")
     forbidden_prefixes = (
         "/etc", "/usr", "/bin", "/sbin", "/lib", "/lib64", "/boot",
         "/root", "/proc", "/sys", "/dev", "/var", "/opt",
     )
     for pref in forbidden_prefixes:
-        if resolved == pref or resolved.startswith(pref + os.sep):
+        if (
+            normalized_raw == pref
+            or normalized_raw.startswith(pref + "/")
+            or resolved_norm == pref
+            or resolved_norm.startswith(pref + "/")
+            or (len(resolved_norm) >= 2 and resolved_norm[1] == ":" and (resolved_norm[2:] == pref or resolved_norm[2:].startswith(pref + "/")))
+        ):
             raise PermissionError(f"Writing to system directory '{pref}' is forbidden.")
+    lower_res = resolved_norm.lower()
+    for win_pref in ("c:/windows", "c:/program files", "c:/program files (x86)", "c:/system32"):
+        if lower_res == win_pref or lower_res.startswith(win_pref + "/"):
+            raise PermissionError(f"Writing to system directory '{win_pref}' is forbidden.")
     return resolved
 
 

@@ -122,6 +122,6 @@ jobs:
       - name: Check public studio assets
         run: |
           test -f public/index.html
+          grep -qi "<!doctype html" public/index.html
           grep -q "Deep Research Studio" public/index.html
-          grep -q "#1a73e8" public/index.html
           echo "Studio HTML validated successfully."
