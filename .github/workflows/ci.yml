@@ -123,5 +123,5 @@ jobs:
         run: |
           test -f public/index.html
           grep -qi "<!doctype html" public/index.html
-          grep -q "Deep Research Studio" public/index.html
+          grep -q "DeepSearch Research Agent" public/index.html
           echo "Studio HTML validated successfully."
